@@ -1,362 +1,118 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="es" data-lang="es" data-page="gamedev">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Proyectos de Unity</title>
-    <link rel="stylesheet" href="estilos.css">
-
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet"
-        integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
-
-    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Game dev | Germán J.E. Dieser</title>
+<meta name="description" content="Videojuegos en Unity, demos para jugar en el navegador y modelos 3D de Germán J.E. Dieser.">
+<link rel="icon" href="favicon.ico">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@600;700&family=Instrument+Sans:wght@400;500;600&family=Press+Start+2P&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/sitio.css">
 </head>
+<body>
+<canvas id="scene" aria-hidden="true"></canvas>
 
-<body class="body-unity">
-    <!--
-        <header class="cabezera">
-            <div class="contenedor-cabezera">
-                <h1><a href="#inicio">GDieser🔥</a></h1>
-                
-                <input type="checkbox" id="menu" />
-                <label for="menu" class="menu-icono">☰</label>
-                
-                <nav class="navbar">
-                    
-                    <ul>
-                        <li>
-                            <ul class="lang es active">
-                                <li><a href="index.html">Principal</a></li>
-                                <li><a href="Unity.html">Unity</a></li>
-                            </ul>
-                            <ul class="lang en">
-                                <li><a href="index.html">Home</a></li>
-                                <li><a href="Unity.html">Unity</a></li>
-                            </ul>
-                        </li>
-                        <li>
-                            <label class="switch">
-                                <span class="lang-label">Es / En</span>
-                                <input type="checkbox" id="ckbTraduccion" onchange="switchLang()">
-                                <span class="slider round"></span>
-                            </label>
-                        </li>
-                    </ul>
-                    
-                </nav>
-            </div>
-            
-        </header>
-        -->
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="index.html">GDieser</a>
+    <nav id="menu" aria-label="Principal">
+      <a href="#juegos"><span class="es">Juegos</span><span class="en">Games</span></a>
+      <a href="#demos">Demos</a>
+      <a href="#modelos"><span class="es">Modelos 3D</span><span class="en">3D models</span></a>
+      <a href="#contacto"><span class="es">Contacto</span><span class="en">Contact</span></a>
+      <a href="index.html"><span class="es">Portafolio</span><span class="en">Portfolio</span></a>
+    </nav>
+    <div class="langs" role="group" aria-label="Idioma / Language">
+      <button type="button" data-set="es" aria-label="Español">ES</button>
+      <button type="button" data-set="en" aria-label="English">EN</button>
+    </div>
+    <button class="burger" type="button" aria-controls="menu" aria-expanded="false" aria-label="Menú"><i></i></button>
+  </div>
+</header>
 
-    <main>
+<main>
+  <section id="inicio" class="hero">
+    <div class="wrap"><div class="txt">
+      <div class="who">
+        <img src="https://avatars.githubusercontent.com/u/108766666?s=160&v=4" alt="Germán Dieser" width="64" height="64">
+        <span>Germán J.E. Dieser<br><span style="color:var(--soft);font-weight:400">Game Developer</span></span>
+      </div>
+      <h1><span class="es">Videojuegos y modelos 3D</span><span class="en">Video games and 3D models</span></h1>
+      <p class="es">Desarrollo juegos con Unity, modelo en Blender y pruebo ideas cortas que se juegan acá mismo.</p>
+      <p class="en">I develop games in Unity, model in Blender and try out short ideas you can play right here.</p>
+      <div class="acts">
+        <a class="btn main" href="#demos"><span class="es">Jugar las demos</span><span class="en">Play the demos</span></a>
+        <a class="btn" target="_blank" rel="noopener" href="https://drive.google.com/file/d/1tUmxz62Cwi7BgajZwTNv-chbdRgiPQu-/view?usp=sharing"><span class="es">Currículum</span><span class="en">Résumé</span></a>
+      </div>
+      <p class="tip" id="tip"></p>
+    </div></div>
+  </section>
 
+  <section id="juegos" class="sec"><div class="wrap">
+    <div class="head">
+      <h2><span class="es">Juegos en Unity</span><span class="en">Unity games</span></h2>
+    </div>
+    <div class="projects duo" id="games"></div>
+  </div></section>
 
-        <div class="cabezera">
-            <nav class="navbar navbar-expand-lg bg-dark-opacity-25" data-bs-theme="dark">
-                <div class="container-fluid">
-                    <a class="navbar-brand" style="padding-left: 35px;" href="#inicio">GDieser🕹️</a>
-                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
-                        aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-                        <span class="navbar-toggler-icon"></span>
-                    </button>
-                    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
-                        <ul class="navbar-nav">
-                            <li class="nav-item">
-                                <a class="nav-link active" aria-current="page" href="#inicio">Inicio</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link" href="#proyectos">Proyectos Unity</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link" href="#Modelados">Diseños 3D</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link" href="#contacto">Redes</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="navbar-brand" href="index.html">Principal🔥</a>
-                            </li>
-                        </ul>
+  <section id="demos" class="sec alt"><div class="wrap">
+    <div class="head">
+      <h2>Demos</h2>
+      <p class="es">Juegos sencillos que voy haciendo con ayuda de IA, en HTML, CSS y JavaScript. Elegí uno y jugalo acá.</p>
+      <p class="en">Simple games I'm building with the help of AI, in HTML, CSS and JavaScript. Pick one and play it here.</p>
+    </div>
+    <div class="demos">
+      <div class="list" id="demo-list" role="group" aria-label="Demos"></div>
+      <div class="stage">
+        <iframe id="demo-frame" title="Demo"></iframe>
+        <p><span id="demo-tech"></span><a id="demo-link" target="_blank" rel="noopener"><span class="es">Abrir en otra pestaña</span><span class="en">Open in a new tab</span></a></p>
+      </div>
+    </div>
+  </div></section>
 
-                    </div>
+  <section id="modelos" class="sec"><div class="wrap">
+    <div class="head">
+      <h2><span class="es">Modelos 3D</span><span class="en">3D models</span></h2>
+      <p class="es">Hechos en Blender. Tocá una imagen para verla grande.</p>
+      <p class="en">Made in Blender. Select an image to enlarge it.</p>
+    </div>
+    <div class="shots" id="shots"></div>
+    <h3 class="sub3"><span class="es">Animaciones</span><span class="en">Animations</span></h3>
+    <div class="clips" id="clips"></div>
+  </div></section>
 
-                </div>
-            </nav>
-        </div>
+  <section id="contacto" class="contact"><div class="wrap">
+    <h2><span class="es">¿Trabajamos juntos?</span><span class="en">Shall we work together?</span></h2>
+    <p>germandieser@gmail.com</p>
+    <div class="acts">
+      <a class="btn main" href="mailto:germandieser@gmail.com"><span class="es">Escribirme</span><span class="en">Email me</span></a>
+      <button class="btn" type="button" id="copy"><span class="es">Copiar mail</span><span class="en">Copy email</span></button>
+    </div>
+  </div></section>
+</main>
 
-        <section id="inicio" class="secciones">
-            <div class="contenedor">
-                <div class="contenedor-inicio">
-                    <img class="foto-perfil"
-                        src="https://avatars.githubusercontent.com/u/108766666?s=400&u=48ed8343b1cc40b73e5fd86551641010d06116a7&v=4"
-                        alt="GDieser">
-                    <div>
-                        <h3 class="lang es active">Hola!✋ soy</h3>
-                        <h3 class="lang en">Hi!✋ I'm</h3>
-                        <h1>Germán J.E. Dieser.</h1>
-                        <h2>Game Developer.</h2>
-                        <div class="icono">
-                            <a
-                                href="https://drive.google.com/file/d/1tUmxz62Cwi7BgajZwTNv-chbdRgiPQu-/view?usp=sharing"><img
-                                    height="50px" src="icons/CV.png" alt="C++"></a>
-
-                            <p style="color: aliceblue; padding-top: 15px;">Curriculum</p>
-                        </div>
-                        <!--
-                        <div class="redes">
-                            <a href="https://github.com/GDieser" target="_blank">
-                                <img src="icons/logo7.png" alt="GitHub" height="50px">
-                            </a>
-                            <a href="https://www.linkedin.com/in/german-dieser/" target="_blank">
-                                <img src="icons/logo11.png" alt="LinkedIn" height="50px">
-                            </a>
-                        </div>
-                        -->
-
-                    </div>
-                </div>
-            </div>
-
-        </section>
+<footer><div class="wrap">
+  <div class="foot">
+    <div><a class="brand" href="index.html">GDieser</a>
+      <p class="es">Back-End Developer y creador de videojuegos.<br>Buenos Aires, Argentina.</p>
+      <p class="en">Back-End Developer and game maker.<br>Buenos Aires, Argentina.</p></div>
+    <div><h3><span class="es">Secciones</span><span class="en">Sections</span></h3><ul>
+      <li><a href="#juegos"><span class="es">Juegos</span><span class="en">Games</span></a></li>
+      <li><a href="#demos">Demos</a></li>
+      <li><a href="#modelos"><span class="es">Modelos 3D</span><span class="en">3D models</span></a></li>
+      <li><a href="index.html"><span class="es">Portafolio</span><span class="en">Portfolio</span></a></li></ul></div>
+    <div><h3><span class="es">Redes</span><span class="en">Social</span></h3><ul>
+      <li><a target="_blank" rel="noopener" href="https://github.com/GDieser">GitHub</a></li>
+      <li><a target="_blank" rel="noopener" href="https://www.linkedin.com/in/german-dieser/">LinkedIn</a></li>
+      <li><a target="_blank" rel="noopener" href="https://www.instagram.com/ger_ed18/">Instagram</a></li></ul></div>
+  </div>
+  <div class="end"><span>© <span id="year">2026</span> Germán J.E. Dieser</span><a href="#inicio"><span class="es">Volver arriba</span><span class="en">Back to top</span></a></div>
+</div></footer>
 
 
-        <section id="proyectos" class="secciones">
-            <div class="contenedor">
-                <h1 class="lang es active">🕹️ Mis Proyectos.</h1>
-                <h1 class="lang en">🕹️ My Projects.</h1>
-                <br>
-                <div class="row">
-                    <!--012-->
-                    <div class="col-lg-6 col-md-8">
-                        <div class="game-card text-center">
-                            <br>
-                            <iframe width="550" height="350"
-                                src="https://www.youtube.com/embed/Itcx17NpBfM?si=IcvO83jLC4rc8FaE"
-                                title="YouTube video player" frameborder="0"
-                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                                referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-                            <div class="card-body">
-                                <h3 class="card-title">Mollitiam <a
-                                        href="https://github.com/GDieser/Talento-Tech---Unity-2D" target="_blank">
-                                        <img src="icons/logo7.png" alt="GitHub" height="35px">
-                                    </a> </h3>
-                                <hr>
-                                <p class="card-text">Top Down Shooter 2D, desarrollado con Unity, un juego de
-                                    ambientación zombie.
-                                </p>
-                                <div style="padding-bottom: 15px;"
-                                    class="d-flex flex-column align-items-center gap-2 social-icons mt-2">
-
-                                    <a class="btn btn-outline-info"
-                                        href="https://mollitiam-topdown.netlify.app/">Jugar</a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                        <!--012-->
-                        <div class="col-lg-6 col-md-8">
-                            <div class="game-card text-center">
-                                <br>
-                                <iframe width="550" height="350"
-                                    src="https://www.youtube.com/embed/0zbzo6q-vso?si=QZDgShy8hcnUc7y6"
-                                    title="YouTube video player" frameborder="0"
-                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                                    referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-
-                                <div class="card-body">
-                                    <h3 class="card-title">Mneme<a
-                                            href="https://docs.google.com/document/d/1OWYI4Rdo80X_b-XS04SyWCtT4NbfvqUx1Gngo1sIK28/edit?tab=t.0"
-                                            target="_blank">
-                                            <img src="icons/logo7.png" alt="GitHub" height="35px">
-                                        </a> </h3>
-                                    <hr>
-                                    <p class="card-text">Juego de terror ambiental/psicólogico, con mecánicas de Walking
-                                        Simulator, inspirado en LSD DreamSimulator.
-                                    </p>
-                                    <div style="padding-bottom: 15px;"
-                                        class="d-flex flex-column align-items-center gap-2 social-icons mt-2">
-
-                                        <a class="btn btn-outline-info" href="">DEMO(Próximamente)</a>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                <!--
-                    <div>
-                        <div class="proyecto">
-                            <div class="recuadro-proyectos-unity">
-                                <iframe width="800" height="500"
-                                src="https://www.youtube.com/embed/Itcx17NpBfM?si=OHC24wXjSB-4jrX1"
-                                title="YouTube video player" frameborder="0"
-                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                                referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-                                <h1 class="lang es active">‣ Proyecto: Top Down Shooter - Unity 2D (En proceso) - <a
-                                    href="https://github.com/GDieser/Talento-Tech---Unity-2D" target="_blank">Ver
-                                    repositorio</a></h1>
-                                    <h1 class="lang es active">‣ Probar DEMO - <a
-                                        href="https://topdown-unity.netlify.app/">DEMO</a></h1>
-                                        
-                                        <h1 class="lang en">‣ Probar DEMO - <a href="https://topdown-unity.netlify.app/">DEMO</a>
-                                        </h1>
-                                        
-                                        <h1 class="lang en">‣ Project: Top Down Shooter - Unity 2D (In Progress) - <a
-                                            href="https://github.com/GDieser/Talento-Tech---Unity-2D" target="_blank">View
-                                            repository</a></h1>
-                                            <p class="lang es active">
-                                                Proyecto realizado en Unity 2D, para Talento Tech, Shooter Top Down. Se implementaron
-                                                Tilemaps para la construcción del entorno y sprites personalizados.
-                                                Se utilizó el sistema de físicas 2D de Unity para gestionar colisiones, detección de
-                                                impactos y comportamientos dinámicos. La iluminación del juego incorpora luces y sombras
-                                                dinámicas, con el sistema de Universal Render Pipeline (URP).
-                                                La lógica del juego fue desarrollada en C# y se integraron herramientas como compositing
-                                                layers y Sorting Groups para una correcta organización visual. El sistema de colisiones,
-                                                junto con scripts personalizados, permite una interacción fluida entre el jugador, los
-                                                enemigos y el entorno.
-                                            </p>
-                                            <p class="lang en">
-                                                Project created in Unity 2D for Talento Tech. It’s a Top Down Shooter that uses Tilemaps
-                                                for building environments and custom sprites. Unity’s 2D physics system manages
-                                                collisions, hit detection, and dynamic behaviors. The game lighting includes dynamic
-                                                lights and shadows using the Universal Render Pipeline (URP). The game logic was
-                                                developed in C#, and tools like compositing layers and Sorting Groups were used for
-                                                proper visual organization. The collision system, together with custom scripts, ensures
-                                                smooth interaction between the player, enemies, and environment.
-                                            </p>
-                                        </div>
-
-                                    </div>
-                                </div>
-                            </div>
-                            -->
-            </div>
-        </section>
-
-        <section id="proyectos" class="secciones">
-            <div class="contenedor" id="Modelados">
-                <h1 class="lang es active">🎲 Diseños/Modelados 3D.</h1>
-                <br>
-
-                <div class="gallery">
-                    <div class="box cuadrada">
-                        <img src="images/3D/Img5.png" alt="">
-                    </div>
-                    <div class="box cuadrada">
-                        <img src="images/3D/Img6.png" alt="">
-                    </div>
-                    <div class="box vertical">
-                        <img src="images/3D/Img1.png" alt="">
-                    </div>
-                    <div class="box horizontal">
-                        <img src="images/3D/Img2.png" alt="">
-                    </div>
-                    <div class="box cuadrada">
-                        <img src="images/3D/Img3.JPG" alt="">
-                    </div>
-                    <div class="box vertical">
-                        <img src="images/3D/Img4.JPG" alt="">
-                    </div>
-
-                </div>
-
-                <hr>
-
-                <div class="video-gallery">
-                    <div class="video-container">
-                        <video src="images/3D/vid1.mp4" controls></video>
-                    </div>
-                    <div class="video-container">
-                        <video src="images/3D/vid2.mp4" controls></video>
-                    </div>
-                    <div class="video-container">
-                        <video src="images/3D/vid3.mp4" controls></video>
-                    </div>
-                    <div class="video-container">
-                        <video src="images/3D/vid4.mkv" controls></video>
-                    </div>
-                    <div class="video-container">
-                        <video src="images/3D/vid5.mkv" controls></video>
-                    </div>
-                </div>
-
-            </div>
-        </section>
-
-        <section id="contacto" class="secciones">
-            <div class="contenedor-contacto">
-                <h2 class="lang es active">📧 Mis Redes.</h2>
-                <h1 class="lang en">📧 Contact.</h1>
-
-                <div class="contenido-contacto">
-
-                    <div class="info-contacto">
-                        <p>
-                            <img src="icons/logo13.png" alt="Mail" height="30px">
-                            germandieser@gmail.com
-                        </p>
-                        <p>
-                            <img src="icons/logo12.png" alt="Ubicación" height="30px">
-                            Buenos Aires, Argentina.
-                        </p>
-
-                        <div class="redes">
-                            <a href="https://github.com/GDieser" style="color: #80808000;" target="_blank">
-                                <img src="icons/logo7.png" alt="GitHub" height="45px">
-                            </a>
-                            <a href="https://www.linkedin.com/in/german-dieser/" style="color: #80808000;"
-                                target="_blank">
-                                <img src="icons/logo11.png" alt="LinkedIn" height="45px">
-                            </a>
-                            <a href="https://www.instagram.com/ger_ed18/" style="color: #80808000;" target="_blank">
-                                <img src="icons/insta.png" alt="LinkedIn" height="45px">
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-
-        <script>
-            function switchLang() {
-
-                var checkbox = document.getElementById("ckbTraduccion");
-
-                if (checkbox.checked) {
-                    document.querySelectorAll('.lang').forEach(el => {
-                        el.classList.remove('active');
-                    });
-                    document.querySelectorAll('.' + 'en').forEach(el => {
-                        el.classList.add('active');
-                    });
-                }
-                else {
-                    document.querySelectorAll('.lang').forEach(el => {
-                        el.classList.remove('active');
-                    });
-                    document.querySelectorAll('.' + 'es').forEach(el => {
-                        el.classList.add('active');
-                    });
-                }
-            }
-        </script>
-
-
-    </main>
-    <footer>
-        &copy;2026 Germán J.E. Dieser.
-    </footer>
-
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"
-        integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q"
-        crossorigin="anonymous"></script>
-    <script src="js/scripts.js"></script>
-
-
+<dialog id="zoom"><img alt=""></dialog>
+<script src="js/sitio.js"></script>
+<script src="js/gamedev.js"></script>
 </body>
-
 </html>

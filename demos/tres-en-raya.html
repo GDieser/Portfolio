@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="es" data-lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3 en raya | GDieser</title>
+<link rel="icon" href="../favicon.ico">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="demo.css">
+<style>
+.tablero{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:min(100%,340px)}
+.casilla{aspect-ratio:1;border:1px solid var(--line);border-radius:4px;background:var(--panel);font-size:3rem;font-weight:600;line-height:1}
+.casilla:hover:enabled{border-color:var(--accent)}
+.casilla:disabled{cursor:default}
+.x{color:var(--accent)}.o{color:var(--light)}
+.ganadora{background:var(--accent);color:var(--on)}
+.estado{font-size:1.2rem;font-weight:600}
+</style>
+</head>
+<body>
+<main>
+  <div class="marcador">
+    <span>X <strong id="puntosX">0</strong></span>
+    <span>O <strong id="puntosO">0</strong></span>
+    <span><span class="es">Empates</span><span class="en">Draws</span> <strong id="puntosEmpates">0</strong></span>
+  </div>
+  <div class="tablero" id="tablero" role="group" aria-label="3 en raya / Tic-Tac-Toe"></div>
+  <p class="estado" aria-live="polite"><span id="estadoEs" class="es">Turno de X</span><span id="estadoEn" class="en">X's turn</span></p>
+  <div class="opciones">
+    <button type="button" class="btn" id="btnReiniciar"><span class="es">Nueva partida</span><span class="en">New game</span></button>
+    <label><input type="checkbox" id="modoCPU"><span class="es">Contra la máquina</span><span class="en">Against the computer</span></label>
+  </div>
+  <p class="nota"><span class="es">X empieza siempre. La máquina juega con O.</span><span class="en">X always starts. The computer plays as O.</span></p>
+</main>
+<script src="demo.js"></script>
+<script>
+/* ---------- 3 en raya: lógica ---------- */
+
+const COMBINACIONES = [
+    [0, 1, 2], [3, 4, 5], [6, 7, 8],   // filas
+    [0, 3, 6], [1, 4, 7], [2, 5, 8],   // columnas
+    [0, 4, 8], [2, 4, 6]               // diagonales
+];
+
+const tableroEl = document.getElementById('tablero');
+const estadoEs = document.getElementById('estadoEs');
+const estadoEn = document.getElementById('estadoEn');
+const puntosX = document.getElementById('puntosX');
+const puntosO = document.getElementById('puntosO');
+const puntosEmpates = document.getElementById('puntosEmpates');
+const modoCPU = document.getElementById('modoCPU');
+
+const casillas = [];
+let tablero = Array(9).fill('');
+let turno = 'X';
+let activa = true;
+let bloqueado = false;
+let contraMaquina = false;
+let espera;
+const marcador = { X: 0, O: 0, empates: 0 };
+
+// Crear las 9 casillas una sola vez
+for (let i = 0; i < 9; i++) {
+    const boton = document.createElement('button');
+    boton.type = 'button';
+    boton.className = 'casilla';
+    boton.dataset.indice = i;
+    boton.setAttribute('aria-label', 'Casilla ' + (i + 1));
+    boton.addEventListener('click', () => jugar(i));
+    tableroEl.appendChild(boton);
+    casillas.push(boton);
+}
+
+function textoEstado(es, en) {
+    estadoEs.textContent = es;
+    estadoEn.textContent = en;
+}
+
+function actualizarEstado() {
+    if (turno === 'X') {
+        textoEstado('Turno de X', "X's turn");
+    } else if (contraMaquina) {
+        textoEstado('Turno de la máquina (O)', 'Computer turn (O)');
+    } else {
+        textoEstado('Turno de O', "O's turn");
+    }
+}
+
+function colocar(indice, ficha) {
+    tablero[indice] = ficha;
+    const casilla = casillas[indice];
+    casilla.textContent = ficha;
+    casilla.classList.add(ficha.toLowerCase());
+    casilla.disabled = true;
+}
+
+function jugar(indice) {
+    if (!activa || bloqueado || tablero[indice] !== '') return;
+
+    colocar(indice, turno);
+    if (terminarSiCorresponde()) return;
+
+    turno = turno === 'X' ? 'O' : 'X';
+    actualizarEstado();
+
+    if (contraMaquina && turno === 'O') {
+        bloqueado = true;
+        espera = setTimeout(turnoMaquina, 400);
+    }
+}
+
+function turnoMaquina() {
+    if (!activa) return;
+
+    const indice = elegirJugadaMaquina();
+    colocar(indice, 'O');
+    bloqueado = false;
+
+    if (terminarSiCorresponde()) return;
+
+    turno = 'X';
+    actualizarEstado();
+}
+
+// Heurística simple: ganar, bloquear, centro, esquina, cualquier lado.
+function elegirJugadaMaquina() {
+    const ganar = buscarJugada('O');
+    if (ganar !== -1) return ganar;
+
+    const bloquear = buscarJugada('X');
+    if (bloquear !== -1) return bloquear;
+
+    if (tablero[4] === '') return 4;
+
+    const esquinas = [0, 2, 6, 8].filter(i => tablero[i] === '');
+    if (esquinas.length) return esquinas[Math.floor(Math.random() * esquinas.length)];
+
+    const libres = tablero.map((v, i) => v === '' ? i : -1).filter(i => i !== -1);
+    return libres[Math.floor(Math.random() * libres.length)];
+}
+
+function buscarJugada(ficha) {
+    for (const [a, b, c] of COMBINACIONES) {
+        const linea = [a, b, c];
+        const valores = linea.map(i => tablero[i]);
+        const propias = valores.filter(v => v === ficha).length;
+        const vacias = valores.filter(v => v === '').length;
+
+        if (propias === 2 && vacias === 1) {
+            return linea[valores.indexOf('')];
+        }
+    }
+    return -1;
+}
+
+function ganador() {
+    for (const [a, b, c] of COMBINACIONES) {
+        if (tablero[a] && tablero[a] === tablero[b] && tablero[a] === tablero[c]) {
+            return { ficha: tablero[a], linea: [a, b, c] };
+        }
+    }
+    return null;
+}
+
+function terminarSiCorresponde() {
+    const resultado = ganador();
+
+    if (resultado) {
+        activa = false;
+        marcarLinea(resultado.linea);
+        marcador[resultado.ficha]++;
+        pintarMarcador();
+
+        if (resultado.ficha === 'X') {
+            textoEstado('¡Ganó X!', 'X wins!');
+        } else {
+            textoEstado('¡Ganó O!', 'O wins!');
+        }
+        return true;
+    }
+
+    if (tablero.every(v => v !== '')) {
+        activa = false;
+        marcador.empates++;
+        pintarMarcador();
+        textoEstado('¡Empate!', "It's a draw!");
+        return true;
+    }
+
+    return false;
+}
+
+function marcarLinea(linea) {
+    linea.forEach(i => casillas[i].classList.add('ganadora'));
+}
+
+function pintarMarcador() {
+    puntosX.textContent = marcador.X;
+    puntosO.textContent = marcador.O;
+    puntosEmpates.textContent = marcador.empates;
+}
+
+function nuevaPartida() {
+    clearTimeout(espera);   // evita que la máquina juegue en la partida nueva
+    tablero = Array(9).fill('');
+    turno = 'X';
+    activa = true;
+    bloqueado = false;
+
+    casillas.forEach(casilla => {
+        casilla.textContent = '';
+        casilla.disabled = false;
+        casilla.classList.remove('x', 'o', 'ganadora');
+    });
+
+    actualizarEstado();
+}
+
+document.getElementById('btnReiniciar').addEventListener('click', nuevaPartida);
+
+modoCPU.addEventListener('change', () => {
+    contraMaquina = modoCPU.checked;
+    nuevaPartida();
+});
+
+</script>
+</body>
+</html>

@@ -1,1008 +1,146 @@
 <!DOCTYPE html>
-<html lang="es">
-
+<html lang="es" data-lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
-
-    <title>Porfolio GDieser </title>
-    <link rel="stylesheet" href="estilos.css">
-
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet"
-        integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
-
-    <!--Para tener mas fuentes-->
-    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&display=swap" rel="stylesheet">
-
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Germán J.E. Dieser</title>
+<meta name="description" content="Portafolio de Germán J.E. Dieser, desarrollador Back-End y creador de videojuegos en Buenos Aires.">
+<link rel="icon" href="favicon.ico">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@600;700&family=Instrument+Sans:wght@400;500;600&family=Press+Start+2P&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/sitio.css">
 </head>
-
 <body>
-
-
-    <!--Parte superior
-    
-    <header class="cabezera">
-        <div class="contenedor-cabezera">
-            <h1><a href="#inicio">GDieser🔥</a></h1>
-
-            <input type="checkbox" id="menu" />
-            <label for="menu" class="menu-icono">☰</label>
-
-            <nav class="navbar">
-
-                <ul>
-                    <li>
-                        <ul class="lang es active">
-                            <li><a href="#inicio">Inicio</a></li>
-                            <li><a href="#sobre-mi">Sobre mí</a></li>
-                            <li><a href="#proyectos">Proyectos</a></li>
-                            <li><a href="#contacto">Contacto</a></li>
-                            <li><a href="Unity.html">Unity</a></li>
-                        </ul>
-                        <ul class="lang en">
-                            <li><a href="#inicio">Home</a></li>
-                            <li><a href="#sobre-mi">About me</a></li>
-                            <li><a href="#proyectos">Projects</a></li>
-                            <li><a href="#contacto">Contact</a></li>
-                            <li><a href="Unity.html">Unity</a></li>
-                        </ul>
-                    </li>
-                    <li>
-                        <label class="switch">
-                            <span class="lang-label">Es / En</span>
-                            <input type="checkbox" id="ckbTraduccion" onchange="switchLang()">
-                            <span class="slider round"></span>
-                        </label>
-                    </li>
-                </ul>
-
-            </nav>
-        </div>
-
-    </header>-->
-
-    <!--El cuerpo general -->
-    <main>
-
-
-        <div class="cabezera">
-            <nav class="navbar navbar-expand-lg bg-black-opacity-25" data-bs-theme="dark">
-                <div class="container-fluid">
-                    <a class="navbar-brand" style="padding-left: 35px;" href="#inicio">GDieser🔥</a>
-                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
-                        aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-                        <span class="navbar-toggler-icon"></span>
-                    </button>
-                    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
-                        <ul class="navbar-nav">
-                            <li class="nav-item">
-                                <a class="nav-link active" aria-current="page" href="#inicio">Inicio</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link" href="#sobre-mi">Sobre mí</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link" href="#proyectos">Proyectos</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link" href="#contacto">Contacto</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="navbar-brand" href="gamedev.html">Game-Dev🕹️</a>
-                            </li>
-                        </ul>
-
-                    </div>
-
-                </div>
-            </nav>
-        </div>
-
-        <section id="inicio" class="secciones">
-            <div class="contenedor">
-                <div class="contenedor-inicio">
-                    <img class="foto-perfil"
-                        src="https://avatars.githubusercontent.com/u/108766666?s=400&u=48ed8343b1cc40b73e5fd86551641010d06116a7&v=4"
-                        alt="GDieser">
-                    <div>
-                        <!--
-                        <label class="switch">
-                            <input type="checkbox" id="ckbTraduccion" onchange="switchLang()">
-                            <span class="slider round"></span>
-                        </label>
-                        
-                        <button class="btn btn-dark" onclick="switchLang('en')">En</button>
-                        <button class="btn btn-dark" onclick="switchLang('es')">Es</button>
-                        -->
-                        <h3 class="lang es active">Hola!✋ soy</h3>
-                        <h3 class="lang en">Hi!✋ I'm</h3>
-                        <h1>Germán J.E. Dieser.</h1>
-                        <h2>Back-End Developer.</h2>
-                        <div class="icono">
-                            <a
-                                href="https://drive.google.com/file/d/1tUmxz62Cwi7BgajZwTNv-chbdRgiPQu-/view?usp=sharing"><img
-                                    height="50px" src="icons/CV.png" alt="C++"></a>
-
-                            <p style="color: aliceblue; padding-top: 15px;">Curriculum</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-        </section>
-
-        <section id="sobre-mi" class="secciones" class="lang es active">
-            <div class="contenedor">
-                <h1 class="lang es active">📄 Sobre mí.</h1>
-                <h1 class="lang en">📄 About me.</h1>
-
-                <div class="col-12 columnas">
-                    <p class="lang es active">
-                        Soy desarrollador Back-End y recibido como Técnicato Universitario en Programación -
-                        UTN-FRGP
-                        en 2026 🎓. Me especializo en el desarrollo back-end y bases de datos con SQL Server.
-                        <br><br>
-                        Además de mi formación académica, me capacito de manera continua en plataformas como Platzi,
-                        Talento-Tech
-                        y
-                        estoy
-                        ampliando mis habilidades en el desarrollo y diseño de videojuegos con Unity.👾
-                        <br><br>
-                        Soy un entusiasta de la informática y la tecnología, en busqueda constante de nuevos proyectos y
-                        oportunidades para seguir aprendiendo y aportar valor a cada equipo del que forme parte.
-                    </p>
-                    <p class="lang en">
-                        I'm a Back-End developer and a student of the University Technician in Programming at
-                        UTN-FRGP
-                        since
-                        2024. I specialize in back-end and databases with SQL Server.
-                    </p>
-                    <p class="lang en">
-                        In addition to my academic background, I continuously train on platforms like Platzi and I'm
-                        expanding my skills in game development and design using Unity.👾
-                    </p>
-                    <p class="lang en">
-                        I'm passionate about computers and technology, always looking for new projects and
-                        opportunities
-                        to
-                        keep learning and add value to every team I'm part of.
-                    </p>
-
-                    <div class="col-6">
-                        <div class="contenedor-educacion">
-                            <div class="recuadro-educacion">
-                                <h3 class="lang es active">✔ UTN-FRGP (2024-2026)</h3>
-                                <h3 class="lang en">✔ UTN-FRGP (2024-Present)</h3>
-                                <ul class="lang es active">
-                                    <li>Tecnicatura Universitaria en Programación (Recibido)</li>
-                                </ul>
-                                <ul class="lang en">
-                                    <li>University Technician in Programming</li>
-                                </ul>
-                            </div>
-                            <div class="recuadro-educacion">
-                                <h3 class="lang es active">✔ Talento-Tech (2024-Presente)</h3>
-                                <h3 class="lang en">✔ Talento-Tech (2024-Present)</h3>
-                                <ul class="lang es active">
-                                    <li>Programación con Python</li>
-                                    <li>Desarrolo con Unity</li>
-                                    <li>Testing</li>
-                                </ul>
-                                <ul class="lang en">
-                                    <li>Programming with Python</li>
-                                    <li>Development with Unity</li>
-                                </ul>
-                            </div>
-                            <div class="recuadro-educacion">
-                                <h3 class="lang es active">✔ Platzi (Presente)</h3>
-                                <h3 class="lang en">✔ Platzi (Present)</h3>
-                                <ul class="lang es active">
-                                    <li>Programacion Back-End con C# y Java</li>
-                                    <li>Ingles</li>
-                                    <li>Unity</li>
-                                </ul>
-                                <ul class="lang en">
-                                    <li>Back-End Programming with C#</li>
-                                    <li>English</li>
-                                    <li>Unity</li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-
-                </div>
-
-                <h2 class="lang es active">Cursos:</h2>
-                <h2 class="lang en">Courses:</h2>
-
-                <div class="text-center">
-                    <div id="carouselExampleCaptions" class="carousel slide">
-                        <div class="carousel-indicators">
-                            <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="0"
-                                class="active" aria-current="true" aria-label="Slide 1"></button>
-                            <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="1"
-                                aria-label="Slide 2"></button>
-                            <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="2"
-                                aria-label="Slide 3"></button>
-                            <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="3"
-                                aria-label="Slide 4"></button>
-                            <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="4"
-                                aria-label="Slide 5"></button>
-                            <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="5"
-                                aria-label="Slide 6"></button>
-                            <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="6"
-                                aria-label="Slide 7"></button>
-                            <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="7"
-                                aria-label="Slide 8"></button>
-                            <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="8"
-                                aria-label="Slide 9"></button>
-
-                        </div>
-                        <div class="carousel-inner">
-                            <div class="carousel-item active">
-                                <img src="images/certificate/SQLMax.jpg" class="d-center w-100" alt="...">
-                            </div>
-                            <div class="carousel-item">
-                                <img src="images/certificate/CSharp1.jpg" class="d-center w-100" alt="...">
-                            </div>
-                            <div class="carousel-item">
-                                <img src="images/certificate/PrograMax.PNG" class="d-center w-100" alt="...">
-                            </div>
-                            <div class="carousel-item">
-                                <img src="images/certificate/GitGithub.PNG" class="d-center w-100" alt="...">
-                            </div>
-                            <div class="carousel-item">
-                                <img src="images/certificate/PlatziSQL.PNG" class="d-center w-100" alt="...">
-                            </div>
-                            <div class="carousel-item">
-                                <img src="images/certificate/PlatziCsharp1.png" class="d-center w-100" alt="...">
-                            </div>
-                            <div class="carousel-item">
-                                <img src="images/certificate/PlatziUnity.png" class="d-center w-100" alt="...">
-                            </div>
-                            <div class="carousel-item">
-                                <img src="images/certificate/Unity2D.PNG" class="d-center w-100" alt="...">
-                            </div>
-                            <div class="carousel-item">
-                                <img src="images/certificate/Python.PNG" class="d-center w-100" alt="...">
-                            </div>
-                        </div>
-                        <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleCaptions"
-                            data-bs-slide="prev">
-                            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                            <span class="visually-hidden">Previous</span>
-                        </button>
-                        <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleCaptions"
-                            data-bs-slide="next">
-                            <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                            <span class="visually-hidden">Next</span>
-                        </button>
-                    </div>
-                </div>
-
-                <!--
-                <div class="contenedor-educacion">
-                    <div class="recuadro-educacion">
-                        <h4 class="lang es active">Bases de Datos SQL - <a href="https://maxiprograma.com/">
-                                MaxiPrograma </a> </h4>
-                        <h4 class="lang en">SQL Databases - <a href="https://maxiprograma.com/">MaxiPrograma</a></h4>
-                        <img width="350" height="250"
-                            src="https://live.staticflickr.com/65535/54487378777_125e1c8138_k.jpg" alt="">
-
-                    </div>
-                    <div class="recuadro-educacion">
-                        <h4 class="lang es active">C# Nivel 1 - <a href="https://maxiprograma.com/"> MaxiPrograma </a>
-                        </h4>
-                        <h4 class="lang en">C# Level 1 - <a href="https://maxiprograma.com/">MaxiPrograma</a></h4>
-                        <img width="350" height="250"
-                            src="https://live.staticflickr.com/65535/54488224246_4898a9d50e_h.jpg" alt="">
-                    </div>
-                    <div class="recuadro-educacion">
-                        <h4 class="lang es active">Interfaces de Unity - <a
-                                href="https://platzi.com/cursos/introduccion-interfaz-unity/">
-                                Platzi </a> </h4>
-                        <h4 class="lang en">Unity Interfaces - <a
-                                href="https://platzi.com/cursos/introduccion-interfaz-unity/">Platzi</a></h4>
-                        <img width="350" height="250"
-                            src="https://live.staticflickr.com/65535/54488224201_07045dbd12_h.jpg" alt="">
-                    </div>
-                    <div class="recuadro-educacion">
-                        <h4 class="lang es active">C# - Buenas Prácticas - <a
-                                href="https://platzi.com/cursos/clean-code-csharp/"> Platzi </a>
-                        </h4>
-                        <h4 class="lang en">C# - Best Practices - <a
-                                href="https://platzi.com/cursos/clean-code-csharp/">Platzi</a></h4>
-                        <img width="350" height="250"
-                            src="https://live.staticflickr.com/65535/54488505633_aa851cb7b6_h.jpg" alt="">
-
-                    </div>
-                    <div class="recuadro-educacion">
-                        <h4>Git y GitHib - <a href="https://todocodeacademy.com/course/git-y-github-desde-cero/">
-                                TodoCode </a> </h4>
-                        <img width="350" height="250"
-                            src="https://live.staticflickr.com/65535/54488575345_969b274cc0_h.jpg" alt="">
-                    </div>
-                    <div class="recuadro-educacion">
-                        <h4 class="lang es active">Programación con Python - <a
-                                href="https://talentotech.bue.edu.ar/#/"> TalentoTech </a>
-                        </h4>
-                        <h4 class="lang en">Programming with Python - <a
-                                href="https://talentotech.bue.edu.ar/#/">TalentoTech</a></h4>
-                        <img width="350" height="250"
-                            src="https://live.staticflickr.com/65535/54488505693_9f71008746_k.jpg" alt="">
-                    </div>
-                    <h3 class="lang es active">Ver más: <a
-                            href="https://www.linkedin.com/in/german-dieser/details/certifications/">LinkedIn</a></h3>
-                    <h3 class="lang en">See more: <a
-                            href="https://www.linkedin.com/in/german-dieser/details/certifications/">LinkedIn</a></h3>
-                </div>
-                -->
-                <br>
-                <div>
-                    <h2 class="lang es active">Tecnologías:</h2>
-                    <h2 class="lang en">Technologies:</h2>
-                    <div class="iconos">
-                        <div class="icono">
-                            <img height="60px" src="icons/logo1.png" alt="C++">
-                            <p>C++</p>
-                        </div>
-                        <div class="icono">
-                            <img height="60px" src="icons/logo2.png" alt="C#">
-                            <p>C#</p>
-                        </div>
-                        <div class="icono">
-                            <img height="60px" src="icons/logo14.png" alt="C#">
-                            <p>JAVA</p>
-                        </div>
-                        <div class="icono">
-                            <img height="60px" src="icons/logo3.png" alt="SQL">
-                            <p>SQL</p>
-                        </div>
-                        <div class="icono">
-                            <img height="60px" src="icons/logo4.png" alt="HTML">
-                            <p>HTML</p>
-                        </div>
-                        <div class="icono">
-                            <img height="60px" src="icons/logo5.png" alt="CSS">
-                            <p>CSS</p>
-                        </div>
-                        <div class="icono">
-                            <img height="60px" src="icons/logo6.png" alt="Git">
-                            <p>Git</p>
-                        </div>
-                        <div class="icono">
-                            <img height="60px" src="icons/logo7.png" alt="GitHub">
-                            <p>GitHub</p>
-                        </div>
-                        <div class="icono">
-                            <img height="60px" src="icons/logo8.png" alt="Python">
-                            <p>Python</p>
-                        </div>
-                        <div class="icono">
-                            <img height="60px" src="icons/logo9.png" alt="Unity">
-                            <p>Unity</p>
-                        </div>
-                        <div class="icono">
-                            <img height="60px" src="icons/logo10.png" alt="Blender">
-                            <p>Blender</p>
-                        </div>
-                    </div>
-                </div>
-
-
-            </div>
-
-        </section>
-
-
-        <section id="proyectos" class="secciones">
-            <div class="contenedor">
-                <h1 class="lang es active">🕹️ Proyectos.</h1>
-                <h1 class="lang en">🕹️ Projects.</h1>
-                <br>
-                <div class="row">
-                    <div class="col-lg-4 col-md-6">
-                        <div class="card text-center text bg-black bg-opacity-25 card-proyecto">
-                            <div class="card-header text-white">
-                                RecetarIA
-                            </div>
-                            <div class="card-body ">
-                                <iframe width="350" height="250"
-                                    src="https://www.youtube.com/embed/phgTuNdSl_w?si=86H7SNhe1lgzuSle"
-                                    title="YouTube video player" frameborder="0"
-                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                                    referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-                                <h6 class="card-text">Aplicación Android que utiliza IA para ayudarte a la hora de
-                                    cocinar.
-                                </h6>
-                                <div class="tech-logos-container">
-                                    <img height="40px" src="icons/logo14.png" alt="C#">
-                                    <img height="40px" src="icons/logo3.png" alt="SQL">
-                                </div>
-                                <a href="https://github.com/GDieser/RecetarIA" target="_blank">
-                                    <img src="icons/logo7.png" alt="GitHub" height="35px">
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-4 col-md-6">
-                        <div class="card text-center text bg-black bg-opacity-25 card-proyecto">
-                            <div class="card-header text-white">
-                                Plataforma de Cursos
-                            </div>
-                            <div class="card-body ">
-                                <iframe width="350" height="250"
-                                    src="https://www.youtube.com/embed/BV4AspAs6wc?si=N5gxNEE-t3RxOIVs"
-                                    title="YouTube video player" frameborder="0"
-                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                                    referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-                                <h6 class="card-text">Plataforma para la venta, administracion y cursado de para alumnos
-                                    y creadores de contenido, desarrollado con .Net y Sql.
-                                </h6>
-                                <div class="tech-logos-container">
-                                    <img height="40px" src="icons/logo2.png" alt="C#">
-                                    <img height="40px" src="icons/logo3.png" alt="SQL">
-                                </div>
-                                <a href="https://github.com/GDieser/tpc-equipo-12A" target="_blank">
-                                    <img src="icons/logo7.png" alt="GitHub" height="35px">
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-4 col-md-6">
-                        <div class="card text-center text bg-black bg-opacity-25 card-proyecto">
-                            <div class="card-header text-white">
-                                Mollitiam 2D
-                            </div>
-                            <div class="card-body">
-                                <iframe width="350" height="250"
-                                    src="https://www.youtube.com/embed/Itcx17NpBfM?si=IcvO83jLC4rc8FaE"
-                                    title="YouTube video player" frameborder="0"
-                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                                    referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-                                <h6 class="card-text">Proyecto realizado en Unity 2D, para Talento Tech, Shooter Top
-                                    Down.
-                                </h6>
-                                <div class="tech-logos-container">
-                                    <img height="40px" src="icons/logo9.png" alt="C#">
-                                </div>
-                                <a href="https://github.com/GDieser/Talento-Tech---Unity-2D" target="_blank">
-                                    <img src="icons/logo7.png" alt="GitHub" height="35px">
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <br>
-                <div class="row">
-                    <div class="col-lg-4 col-md-6">
-                        <div class="card text-center text bg-black bg-opacity-25 card-proyecto">
-                            <div class="card-header text-white">
-                                To-Do Games
-                            </div>
-                            <div class="card-body">
-                                <img src="images/ToDo.PNG" style="height: 250px; width: 350px;" alt="">
-                                <h6 style="padding-top: 10px;" class="card-text">Pagina desarrollada con Boostrap para
-                                    poder cargar los juegos de los compañeros del curso de Unity 2D.
-                                </h6>
-                                <div class="tech-logos-container">
-                                    <img height="40px" src="icons/logo4.png" alt="C#">
-                                    <img height="40px" src="icons/logo5.png" alt="SQL">
-                                </div>
-                                <a href="https://github.com/GDieser/To-Do-Games" style="color: #80808000;"
-                                    target="_blank">
-                                    <img src="icons/logo7.png" alt="GitHub" height="35px">
-                                </a>
-
-                                <a href="https://todo-games.vercel.app/" target="_blank">
-                                    <img style="padding-left: 20px;" src="icons/web.png" alt="Web" height="35px">
-                                </a>
-
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-4 col-md-6">
-                        <div class="card text-center text bg-black bg-opacity-25 card-proyecto">
-                            <div class="card-header text-white">
-                                E-commerce WinForms
-                            </div>
-                            <div class="card-body">
-                                <iframe width="350" height="250"
-                                    src="https://www.youtube.com/embed/6BsEM_OYYv8?si=Bi3fi4JOZol12vFH"
-                                    title="YouTube video player" frameborder="0"
-                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                                    referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-                                <h6 class="card-text">Aplicación de escritorio desarollada en C# con WinForms (.NET
-                                    Framework) para la
-                                    gestión de un articulos.
-                                </h6>
-                                <div class="tech-logos-container">
-                                    <img height="40px" src="icons/logo2.png" alt="C#">
-                                    <img height="40px" src="icons/logo3.png" alt="SQL">
-                                </div>
-
-                                <a href="https://github.com/GDieser/tp-winform-equipo-12A" target="_blank">
-                                    <img src="icons/logo7.png" alt="GitHub" height="35px">
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-4 col-md-6">
-                        <div class="card text-center text bg-black bg-opacity-25 card-proyecto">
-                            <div class="card-header text-white">
-                                Gestion de GYM C++
-                            </div>
-                            <div class="card-body">
-                                <iframe width="350" height="250"
-                                    src="https://www.youtube.com/embed/eamG_5mSrFk?si=kO4_K8YoGy4IJqTG"
-                                    title="YouTube video player" frameborder="0"
-                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                                    referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-                                <h6 class="card-text">App de consola desarrollado en C++ para la gestion integral de un
-                                    gimnasio, clientes, pagos, rutina, entrenadores, etc.
-                                </h6>
-                                <div class="icono">
-                                    <img height="40px" src="icons/logo1.png" alt="C#">
-                                </div>
-                                <a href="https://github.com/GDieser/TPI-PII-2024-Final-Aprobado-" target="_blank">
-                                    <img src="icons/logo7.png" alt="GitHub" height="35px">
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <br>
-                <div class="row">
-                    <div class="col-lg-4 col-md-6">
-                        <div class="card text-center text bg-black bg-opacity-25 card-proyecto">
-                            <div class="card-header text-white">
-                                Embaucado Game
-                            </div>
-                            <div class="card-body">
-                                <iframe width="350" height="250"
-                                    src="https://www.youtube.com/embed/Xqp6Nh_WNFg?si=lY_ksDbIio0pnyub"
-                                    title="YouTube video player" frameborder="0"
-                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                                    referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-                                <h6 class="card-text">Proyecto final de un juego de cartas desarrollado en consola con
-                                    C++.
-                                </h6>
-                                <div class="icono">
-                                    <img height="40px" src="icons/logo1.png" alt="C#">
-                                </div>
-                                <a href="https://github.com/GDieser/Embaucados-TPI-Remake" target="_blank">
-                                    <img src="icons/logo7.png" alt="GitHub" height="35px">
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!--
-                    <div class="cuadro-proyectos">
-                        <div class="proyecto">
-                            <div class="recuadro-proyectos">
-                                <iframe width="500" height="300"
-                                src="https://www.youtube.com/embed/6BsEM_OYYv8?si=Bi3fi4JOZol12vFH"
-                                title="YouTube video player" frameborder="0"
-                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                                referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-                                <h1 class="lang es active">‣ Proyecto Programación 3 - <a
-                                    href="https://github.com/GDieser/tp-winform-equipo-12A" target="_blank">Ver
-                                    repositorio</a></h1>
-                                    <h1 class="lang en">‣ Programming 3 Project - <a
-                                        href="https://github.com/GDieser/tp-winform-equipo-12A" target="_blank">View
-                                        repository</a></h1>
-                                        <p class="lang es active">
-                                            Aplicación de escritorio desarollada en C# con WinForms (.NET Framework) para la
-                                            gestión de un articulos. Incluye alta, baja, modificación y consulta (CRUD) de
-                                            diferentes artículos, con base de datos en SQL Server. El proyecto incorpora manejo de
-                                            excepciones,
-                                            conexión a base de datos y fue realizado en Visual Studio Community.
-                                        </p>
-                                        <p class="lang en">
-                                            Desktop application developed in C# with WinForms (.NET Framework) for item management.
-                                            It includes create, read, update, and delete (CRUD) operations for various items, using
-                                            a SQL Server database. The project features exception handling, database connection, and
-                                            was built in Visual Studio Community.
-                                        </p>
-                                    </div>
-                                    
-                                </div>
-                                <div class="proyecto">
-                        <div class="recuadro-proyectos">
-                            <iframe width="500" height="300"
-                                src="https://www.youtube.com/embed/Xqp6Nh_WNFg?si=lY_ksDbIio0pnyub"
-                                title="YouTube video player" frameborder="0"
-                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                                referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-                                <h1 class="lang es active">‣ Proyecto Programación 1 - <a
-                                    href="https://github.com/GDieser/Programacion-1-TPI-v0.1" target="_blank">Ver
-                                    repositorio</a></h1>
-                            <h1 class="lang en">‣ Programming 1 Project - <a
-                                href="https://github.com/GDieser/Programacion-1-TPI-v0.1" target="_blank">View
-                                repository</a></h1>
-                                <h1 class="lang es active">‣ Proyecto P1 Remake - <a
-                                    href="https://github.com/GDieser/Embaucados-TPI-Remake" target="_blank">Ver
-                                    repositorio</a></h1>
-                            <h1 class="lang en">‣ P1 Remake Project - <a
-                                href="https://github.com/GDieser/Embaucados-TPI-Remake" target="_blank">View
-                                repository</a></h1>
-                                <p class="lang es active">
-                                    Proyecto final de un juego de cartas llamado Embaucado, desarrollado en consola con C++,
-                                aplicando programación estructurada, condicionales, ciclos, funciones y vectores. El
-                                proyecto abarca los conceptos básicos de programación y me permitió promocionar la
-                                materia.
-                            </p>
-                            <p class="lang en">
-                                Final project for a card game called "Embaucado", developed in C++ console using
-                                structured programming, conditionals, loops, functions, and vectors. The project covers
-                                the basics of programming and helped me pass the course.
-                            </p>
-                            <p class="lang es active">
-                                Además, realice un pequeño remake del mismo utilizando RLutil para manejar un apartado
-                                gráfico.
-                            </p>
-                            <p class="lang en">
-                                I also created a small remake using RLutil to include a graphical interface.
-                            </p>
-                        </div>
-                        
-                    </div>
-                    <div class="proyecto">
-                        <div class="recuadro-proyectos">
-                            <iframe width="500" height="300"
-                            src="https://www.youtube.com/embed/eamG_5mSrFk?si=BT-3gZiD61Wo4Ve4"
-                                title="YouTube video player" frameborder="0"
-                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                                referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-                                
-                                <h1 class="lang es active">‣ Proyecto Programación 2 - <a
-                                    href="https://github.com/GDieser/TPI-PII-2024-Final-Aprobado-.git"
-                                    target="_blank">Ver
-                                    repositorio</a></h1>
-                            <h1 class="lang en">‣ Programming 2 Project - <a
-                                    href="https://github.com/GDieser/TPI-PII-2024-Final-Aprobado-.git"
-                                    target="_blank">View repository</a></h1>
-                                    <p class="lang es active">
-                                        Proyecto final de un sistema de administración de gimnasio, una aplicación de consola
-                                con C++,
-                                aplicando programación orientada a objetos, punteros, memoria dinámica y manejo de
-                                archivos. El programa incluye menús para gerentes, alta, baja, modificación (CRUD) de
-                                gerentes, entrenadores y socios, control de pagos, administración de ejercicios y
-                                rutinas, estadísticas e informes exportados a Excel, utilizando archivos .dat como base
-                                de datos.
-                            </p>
-                            <p class="lang en">
-                                Final project for a gym management system, a C++ console application using
-                                object-oriented programming, pointers, dynamic memory, and file handling. The program
-                                includes manager menus, CRUD operations for managers, trainers, and members, payment
-                                control, exercise and routine management, statistics, and reports exported to Excel
-                                using `.dat` files as a database.
-                            </p>
-                        </div>
-                        
-                    </div>
-                    <div class="proyecto">
-                        <div class="recuadro-proyectos">
-                            <iframe width="500" height="300"
-                            src="https://www.youtube.com/embed/l7FdIHgnBNI?si=GCgvGzm6_9vT8HDU"
-                            title="YouTube video player" frameborder="0"
-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                            referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-                            <h1 class="lang es active">‣ Proyecto: Top Down Shooter - Unity 2D (En proceso) - <a
-                                    href="https://github.com/GDieser/Talento-Tech---Unity-2D" target="_blank">Ver
-                                    repositorio</a></h1>
-                            <h1 class="lang en">‣ Project: Top Down Shooter - Unity 2D (In Progress) - <a
-                                href="https://github.com/GDieser/Talento-Tech---Unity-2D" target="_blank">View
-                                repository</a></h1>
-                                <p class="lang es active">
-                                    Proyecto realizado en Unity 2D, para Talento Tech, Shooter Top Down. Se implementaron
-                                    Tilemaps para la construcción del entorno y sprites personalizados.
-                                    Se utilizó el sistema de físicas 2D de Unity para gestionar colisiones, detección de
-                                impactos y comportamientos dinámicos. La iluminación del juego incorpora luces y sombras
-                                dinámicas, con el sistema de Universal Render Pipeline (URP).
-                                La lógica del juego fue desarrollada en C# y se integraron herramientas como compositing
-                                layers y Sorting Groups para una correcta organización visual. El sistema de colisiones,
-                                junto con scripts personalizados, permite una interacción fluida entre el jugador, los
-                                enemigos y el entorno.
-                            </p>
-                            <p class="lang en">
-                                Project created in Unity 2D for Talento Tech. It’s a Top Down Shooter that uses Tilemaps
-                                for building environments and custom sprites. Unity’s 2D physics system manages
-                                collisions, hit detection, and dynamic behaviors. The game lighting includes dynamic
-                                lights and shadows using the Universal Render Pipeline (URP). The game logic was
-                                developed in C#, and tools like compositing layers and Sorting Groups were used for
-                                proper visual organization. The collision system, together with custom scripts, ensures
-                                smooth interaction between the player, enemies, and environment.
-                            </p>
-                        </div>
-
-                    </div>
-                </div>
-                -->
-            </div>
-
-        </section>
-
-        <section id="tutoriales" class="secciones">
-            <div class="contenedor">
-                <h1 class="lang es active">📚 Material Educativo.</h1>
-                <h1 class="lang en">📚 Educational Material.</h1>
-                <br>
-                <div class="col-12">
-                    <p class="lang es active" style="font-size: 1.1em; color: #e0e0e0bd; margin-bottom: 2rem;">
-                        Como complemento a mi perfil técnico, también escribo guiones, diseño animaciones y grabo la voz
-                        en off para tutoriales de programación. Estos son algunos de los videos sobre Programación
-                        Estructurada en C++ que creé para la Cátedra de Programación 1, editados íntegramente con
-                        <strong>Canva</strong>, <strong>DaVinci Resolve</strong> y <strong>Audacity</strong>.
-                    </p>
-                    <p class="lang en" style="font-size: 1.1em; color: #e0e0e0bd; margin-bottom: 2rem;">
-                        As a complement to my technical profile, I also write scripts, design animations, and record
-                        voiceovers for programming tutorials. These are some of the videos on Structured Programming in
-                        C++ that I created for the Programming 1 course, fully edited using <strong>Canva</strong>,
-                        <strong>DaVinci Resolve</strong>, and <strong>Audacity</strong>.
-                    </p>
-                </div>
-
-
-                <div class="carrusel-videos-contenedor">
-                    <div id="carouselVideos" class="carousel slide" data-bs-ride="false">
-
-
-                        <div class="carousel-indicators" style="bottom: -50px;">
-                            <button type="button" data-bs-target="#carouselVideos" data-bs-slide-to="0" class="active"
-                                aria-current="true" aria-label="Slide 1"></button>
-                            <button type="button" data-bs-target="#carouselVideos" data-bs-slide-to="1"
-                                aria-label="Slide 2"></button>
-                            <button type="button" data-bs-target="#carouselVideos" data-bs-slide-to="2"
-                                aria-label="Slide 3"></button>
-                            <button type="button" data-bs-target="#carouselVideos" data-bs-slide-to="3"
-                                aria-label="Slide 4"></button>
-                            <button type="button" data-bs-target="#carouselVideos" data-bs-slide-to="4"
-                                aria-label="Slide 5"></button>
-                            <button type="button" data-bs-target="#carouselVideos" data-bs-slide-to="5"
-                                aria-label="Slide 6"></button>
-                        </div>
-
-
-                        <div class="carousel-inner carrusel-borde">
-
-                            <div class="carousel-item active">
-                                <div class="ratio ratio-16x9">
-                                    <iframe src="https://www.youtube.com/embed/2MjnhlVEl50" title="YouTube video player"
-                                        allowfullscreen></iframe>
-                                </div>
-                            </div>
-
-                            <div class="carousel-item">
-                                <div class="ratio ratio-16x9">
-                                    <iframe src="https://www.youtube.com/embed/xAAmSNFL4HA" title="YouTube video player"
-                                        allowfullscreen></iframe>
-                                </div>
-                            </div>
-
-                            <div class="carousel-item">
-                                <div class="ratio ratio-16x9">
-                                    <iframe src="https://www.youtube.com/embed/W-EmdRXxyPU" title="YouTube video player"
-                                        allowfullscreen></iframe>
-                                </div>
-                            </div>
-
-                            <div class="carousel-item">
-                                <div class="ratio ratio-16x9">
-                                    <iframe src="https://www.youtube.com/embed/oS0W8lGZgkA" title="YouTube video player"
-                                        allowfullscreen></iframe>
-                                </div>
-                            </div>
-
-                            <div class="carousel-item">
-                                <div class="ratio ratio-16x9">
-                                    <iframe src="https://www.youtube.com/embed/agBfJXHV2oE" title="YouTube video player"
-                                        allowfullscreen></iframe>
-                                </div>
-                            </div>
-
-                            <div class="carousel-item">
-                                <div class="ratio ratio-16x9">
-                                    <iframe src="https://www.youtube.com/embed/JMalWiYvYTw" title="YouTube video player"
-                                        allowfullscreen></iframe>
-                                </div>
-                            </div>
-                        </div>
-
-
-                        <button class="carousel-control-prev" type="button" data-bs-target="#carouselVideos"
-                            data-bs-slide="prev" style="width: 5%;">
-                            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                            <span class="visually-hidden">Previous</span>
-                        </button>
-                        <button class="carousel-control-next" type="button" data-bs-target="#carouselVideos"
-                            data-bs-slide="next" style="width: 5%;">
-                            <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                            <span class="visually-hidden">Next</span>
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="contacto" class="secciones">
-            <div class="contenedor-contacto">
-                <h2 class="lang es active">📧 Contacto.</h2>
-                <h1 class="lang en">📧 Contact.</h1>
-
-                <div class="contenido-contacto">
-
-                    <div class="info-contacto">
-                        <p>
-                            <img src="icons/logo13.png" alt="Mail" height="30px">
-                            germandieser@gmail.com
-                        </p>
-                        <p>
-                            <img src="icons/logo12.png" alt="Ubicación" height="30px">
-                            Buenos Aires, Argentina.
-                        </p>
-
-                        <div class="redes">
-                            <a href="https://github.com/GDieser" style="color: #80808000;" target="_blank">
-                                <img src="icons/logo7.png" alt="GitHub" height="45px">
-                            </a>
-                            <a href="https://www.linkedin.com/in/german-dieser/" style="color: #80808000;"
-                                target="_blank">
-                                <img src="icons/logo11.png" alt="LinkedIn" height="45px">
-                            </a>
-                            <a href="https://www.instagram.com/ger_ed18/" style="color: #80808000;" target="_blank">
-                                <img src="icons/insta.png" alt="LinkedIn" height="45px">
-                            </a>
-                        </div>
-                    </div>
-
-                    <!--
-                        <form id="form" action="https://formspree.io/f/xqaqanvd" method="POST" class="formulario-contacto">
-                            <label class="lang es active">
-                                Nombre:
-                                <div>
-                                    <input type="text" name="nombre" placeholder="Tu nombre" required>
-                                </div>
-                            </label>
-                            <label class="lang en">
-                                Name:
-                                <div>
-                                    <input type="text" name="nombre" placeholder="Your name" required>
-                                </div>
-                            </label>
-                            <label class="lang es active">
-                                Mail:
-                                <div>
-                                    <input type="email" name="email" placeholder="Tu mail" required>
-                                </div>
-                            </label>
-                            <label class="lang en">
-                                Email:
-                                <div>
-                                    <input type="email" name="email" placeholder="Your email" required>
-                                </div>
-                            </label>
-                            
-                            <label class="lang es active">
-                                Mensaje:
-                                <div>
-                                <textarea name="mensaje" placeholder="Tu mensaje" required></textarea>
-                            </div>
-                        </label>
-                        <label class="lang en">
-                            Message:
-                            <div>
-                                <textarea name="mensaje" placeholder="Your message" required></textarea>
-                            </div>
-                        </label>
-
-                        <button class="lang es active" type="submit">Enviar</button>
-                        <button type="submit" class="lang en">Send</button>
-                    </form>
-                    
-                    Codiog para poder evitar la redireccion a Formspree
-                    <script>
-                        //Asigno
-                        const $form = document.querySelector('#form');
-                        $form.addEventListener('submit', handleSubmit);
-
-                        //Creamos funcion
-                        async function handleSubmit(event) {
-
-                            event.preventDefault();
-
-                            //Guardamos los datos del form
-                            const form = new FormData(this);
-                            //metodo fetch
-                            const response = await fetch(this.action, {
-                                method: this.method,
-                                body: form,
-                                headers: {
-                                    'Accept': 'application/json'
-                                }
-                            });
-                            //Msjito para el usuario
-                            if (response.ok) {
-                                this.reset();
-                                alert('Enviado, me pondré en contacto.');
-                            }
-                        }//Gracias Leonidas!
-                    </script>
-                    -->
-
-                </div>
-            </div>
-        </section>
-
-        <script>
-            const menu = document.querySelector('.menu');
-            const nav = document.querySelector('.cabezera nav');
-
-            menu.addEventListener('click', () => {
-                nav.classList.menu('active');
-            });
-        </script>
-
-        <script>
-            function switchLang() {
-
-                var checkbox = document.getElementById("ckbTraduccion");
-
-                if (checkbox.checked) {
-                    document.querySelectorAll('.lang').forEach(el => {
-                        el.classList.remove('active');
-                    });
-                    document.querySelectorAll('.' + 'en').forEach(el => {
-                        el.classList.add('active');
-                    });
-                }
-                else {
-                    document.querySelectorAll('.lang').forEach(el => {
-                        el.classList.remove('active');
-                    });
-                    document.querySelectorAll('.' + 'es').forEach(el => {
-                        el.classList.add('active');
-                    });
-                }
-            }
-        </script>
-
-    </main>
-
-
-    <!--El final de la pag -->
-    <footer>
-        &copy;2026 Germán J.E. Dieser.
-    </footer>
-
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"
-        integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q"
-        crossorigin="anonymous"></script>
-    <script src="js/scripts.js"></script>
-
-    <script>
-        document.querySelectorAll('a').forEach(link => {
-            link.addEventListener('click', function (e) {
-                const href = this.getAttribute('href');
-                if (!href.startsWith('#') && !href.startsWith('http')) {
-                    e.preventDefault();
-                    document.body.classList.add('page-transition-leave');
-                    setTimeout(() => {
-                        window.location.href = href;
-                    }, 500); // mismo tiempo que la animación
-                }
-            });
-        });
-
-        window.addEventListener('DOMContentLoaded', () => {
-            document.body.classList.add('page-transition-enter');
-        });
-    </script>
-
+<canvas id="scene" aria-hidden="true"></canvas>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#inicio">GDieser</a>
+    <nav id="menu" aria-label="Principal">
+      <a href="#proyectos"><span class="es">Proyectos</span><span class="en">Projects</span></a>
+      <a href="#sobre-mi"><span class="es">Sobre mí</span><span class="en">About</span></a>
+      <a href="#cursos"><span class="es">Cursos</span><span class="en">Courses</span></a>
+      <a href="#gamedev">Game dev</a>
+      <a href="#contacto"><span class="es">Contacto</span><span class="en">Contact</span></a>
+    </nav>
+    <div class="langs" role="group" aria-label="Idioma / Language">
+      <button type="button" data-set="es" aria-label="Español">ES</button>
+      <button type="button" data-set="en" aria-label="English">EN</button>
+    </div>
+    <button class="burger" type="button" aria-controls="menu" aria-expanded="false" aria-label="Menú"><i></i></button>
+  </div>
+</header>
+
+<main>
+  <section id="inicio" class="hero">
+    <div class="wrap"><div class="txt">
+      <div class="who">
+        <img src="https://avatars.githubusercontent.com/u/108766666?s=160&v=4" alt="Germán Dieser" width="64" height="64">
+        <span>Back-End Developer<br><span style="color:var(--soft);font-weight:400">Buenos Aires, Argentina</span></span>
+      </div>
+      <h1>Germán J.E. Dieser</h1>
+      <p class="es">Desarrollo aplicaciones con C#, Java y SQL Server. También hago videojuegos con Unity y modelos 3D en Blender.</p>
+      <p class="en">I build applications with C#, Java and SQL Server. I also make video games in Unity and 3D models in Blender.</p>
+      <div class="acts">
+        <a class="btn main" href="#proyectos"><span class="es">Ver proyectos</span><span class="en">See projects</span></a>
+        <a class="btn" target="_blank" rel="noopener" href="https://drive.google.com/file/d/1tUmxz62Cwi7BgajZwTNv-chbdRgiPQu-/view?usp=sharing"><span class="es">Currículum</span><span class="en">Résumé</span></a>
+      </div>
+      <p class="tip" id="tip"></p>
+    </div></div>
+  </section>
+
+  <section id="proyectos" class="sec"><div class="wrap">
+    <div class="head">
+      <h2><span class="es">Proyectos</span><span class="en">Projects</span></h2>
+      <p class="es">Android, web, escritorio, consola y juegos. Cada uno con su video y su código.</p>
+      <p class="en">Android, web, desktop, console and games. Each with its demo and source code.</p>
+    </div>
+    <div class="projects" id="grid"></div>
+  </div></section>
+
+  <section id="sobre-mi" class="sec alt"><div class="wrap">
+    <div class="about">
+      <div class="es">
+        <h2>Sobre mí</h2>
+        <p>Soy desarrollador Back-End, recibido de Técnico Universitario en Programación en la UTN-FRGP en 2026. Me especializo en back-end y bases de datos con SQL Server.</p>
+        <p>Me capacito de manera continua en Platzi y Talento Tech, y estoy ampliando mis habilidades en diseño y desarrollo de videojuegos con Unity.</p>
+        <p>Busco nuevos proyectos y oportunidades para seguir aprendiendo y aportar valor a cada equipo del que forme parte.</p>
+      </div>
+      <div class="en">
+        <h2>About me</h2>
+        <p>I'm a Back-End developer. I completed the University Technician in Programming degree at UTN-FRGP in 2026, and I specialize in back-end and SQL Server databases.</p>
+        <p>I train continuously on Platzi and Talento Tech, and I'm expanding my skills in game design and development with Unity.</p>
+        <p>I'm looking for new projects and opportunities to keep learning and add value to every team I join.</p>
+      </div>
+      <ul class="edu">
+        <li><span>2024–2026</span><div><h3>UTN-FRGP</h3><div class="es">Tecnicatura Universitaria en Programación</div><div class="en">University Technician in Programming</div></div></li>
+        <li><span><span class="es">2024–hoy</span><span class="en">2024–now</span></span><div><h3>Talento Tech</h3><div class="es">Python, Unity y testing</div><div class="en">Python, Unity and testing</div></div></li>
+        <li><span><span class="es">Presente</span><span class="en">Present</span></span><div><h3>Platzi</h3><div class="es">Back-End con C# y Java, inglés y Unity</div><div class="en">Back-End with C# and Java, English and Unity</div></div></li>
+      </ul>
+    </div>
+    <div class="tech" id="tech"></div>
+  </div></section>
+
+  <section id="cursos" class="sec"><div class="wrap">
+    <div class="row"><h2><span class="es">Certificados</span><span class="en">Certificates</span></h2><div class="arrows" data-for="certs"></div></div>
+    <div class="strip" id="certs" tabindex="0"></div>
+    <div class="row gap"><h2><span class="es">Tutoriales de C++</span><span class="en">C++ tutorials</span></h2><div class="arrows" data-for="tuts"></div></div>
+    <div class="head">
+      <p class="es">Escribo los guiones, diseño las animaciones y grabo la voz. Estos videos son para la Cátedra de Programación 1.</p>
+      <p class="en">I write the scripts, design the animations and record the voiceover. I made these videos for the Programming 1 course.</p>
+    </div>
+    <div class="strip" id="tuts" tabindex="0"></div>
+  </div></section>
+
+  <section id="gamedev" class="sec alt"><div class="wrap">
+    <div class="head">
+      <h2>Game dev & 3D</h2>
+      <p class="es">Modelos hechos en Blender. Mollitiam, mi shooter en Unity, se puede jugar en el navegador.</p>
+      <p class="en">Models made in Blender. Mollitiam, my Unity shooter, is playable in the browser.</p>
+      <div class="acts" style="margin-top:6px">
+        <a class="btn main" href="https://mollitiam-topdown.netlify.app/" target="_blank" rel="noopener"><span class="es">Jugar Mollitiam</span><span class="en">Play Mollitiam</span></a>
+        <a class="btn" href="gamedev.html"><span class="es">Juegos, demos y 3D</span><span class="en">Games, demos and 3D</span></a>
+      </div>
+    </div>
+    <div class="three">
+      <img loading="lazy" src="images/3D/web/Img5.jpg" alt="Radio retro 3D">
+      <img loading="lazy" src="images/3D/web/Img3.jpg" alt="Oso de peluche 3D">
+      <img loading="lazy" src="images/3D/web/Img4.jpg" alt="Tripulante 3D">
+      <img loading="lazy" src="images/3D/web/Img2.jpg" alt="Papá Noel y reno 3D">
+      <img loading="lazy" src="images/3D/web/Img1.jpg" alt="Personaje flor 3D" style="grid-column:span 2;object-position:50% 80%">
+    </div>
+  </div></section>
+
+  <section id="contacto" class="contact"><div class="wrap">
+    <h2><span class="es">¿Trabajamos juntos?</span><span class="en">Shall we work together?</span></h2>
+    <p>germandieser@gmail.com</p>
+    <div class="acts">
+      <a class="btn main" href="mailto:germandieser@gmail.com"><span class="es">Escribirme</span><span class="en">Email me</span></a>
+      <button class="btn" type="button" id="copy"><span class="es">Copiar mail</span><span class="en">Copy email</span></button>
+    </div>
+  </div></section>
+</main>
+
+<footer><div class="wrap">
+  <div class="foot">
+    <div><a class="brand" href="#inicio">GDieser</a>
+      <p class="es">Back-End Developer y creador de videojuegos.<br>Buenos Aires, Argentina.</p>
+      <p class="en">Back-End Developer and game maker.<br>Buenos Aires, Argentina.</p></div>
+    <div><h3><span class="es">Secciones</span><span class="en">Sections</span></h3><ul>
+      <li><a href="#proyectos"><span class="es">Proyectos</span><span class="en">Projects</span></a></li>
+      <li><a href="#sobre-mi"><span class="es">Sobre mí</span><span class="en">About</span></a></li>
+      <li><a href="#cursos"><span class="es">Cursos</span><span class="en">Courses</span></a></li>
+      <li><a href="gamedev.html">Game dev</a></li></ul></div>
+    <div><h3><span class="es">Redes</span><span class="en">Social</span></h3><ul>
+      <li><a target="_blank" rel="noopener" href="https://github.com/GDieser">GitHub</a></li>
+      <li><a target="_blank" rel="noopener" href="https://www.linkedin.com/in/german-dieser/">LinkedIn</a></li>
+      <li><a target="_blank" rel="noopener" href="https://www.instagram.com/ger_ed18/">Instagram</a></li></ul></div>
+  </div>
+  <div class="end"><span>© <span id="year">2026</span> Germán J.E. Dieser</span><a href="#inicio"><span class="es">Volver arriba</span><span class="en">Back to top</span></a></div>
+</div></footer>
+
+
+<script src="js/sitio.js"></script>
+<script src="js/principal.js"></script>
 </body>
-
 </html>

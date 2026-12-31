@@ -4,22 +4,29 @@ Personal portfolio site by Germán J.E. Dieser. Static HTML/CSS + vanilla JS, no
 
 ## Files
 
-- `index.html` — main page: about, projects, certificates carousel, educational videos, contact.
-- `gamedev.html` — Unity/game-dev projects and 3D gallery.
-- `games.html` — arcade test page: Tic-Tac-Toe and Snake, both vanilla JS/canvas. Isolated demo; not linked from the other pages.
-- `estilos.css` — the only stylesheet, shared by all pages.
-- `icons/`, `images/` — static assets. `images/certificate/` feeds the carousel.
+- `index.html` — main page: hero with interactive blocks, projects, about, certificates, C++ tutorials, game dev preview, contact. No Bootstrap.
+- `css/sitio.css` — shared by `index.html` and `gamedev.html`. Colours and fonts are variables at the top; `--veil` sets how much the blocks show behind sections.
+- `js/sitio.js` — shared: language switch, menu, video facade, canvas background. Load it before the page script.
+- `js/principal.js`, `js/gamedev.js` — content arrays of each page.
+- `gamedev.html` — red-themed page (`data-page="gamedev"` on `<html>`): Unity games, playable demos viewer, 3D models, contact.
+- `demos/` — one standalone HTML file per small game, shown in an iframe on `gamedev.html#demos`. To add one: create `demos/<name>.html` and add a line to `demos` in `js/gamedev.js`. Optional shared `demo.css` and `demo.js` (language and height sync).
+- `games.html` — original arcade page (old design), not linked. Its games now live in `demos/`.
+- `propuesta/index.html` — self-contained redesign demo (own CSS/JS, no Bootstrap) with four switchable looks: `?look=fusion|faro|bloques|snake`, `?lang=es|en`. Not linked from the live pages.
+- `estilos.css` — old design, only used by `games.html`.
+- `icons/`, `images/` — static assets. `images/certificate/` feeds the carousel. `images/3D/web/` holds light copies of the renders; pages use those.
 
 ## Conventions
 
-- **Bilingual via CSS, not JS strings**: duplicate each block with `class="lang es active"` and `class="lang en"`. `switchLang()` in each page toggles `.active`; `.lang { display: none }` lives in `estilos.css`. If you add text, add both languages, or the other language keeps stale/empty content.
-- Bootstrap 5.3 comes from CDN and is the base for navbar/carousel/buttons. Custom styles go in `estilos.css`; avoid new inline `style=""` (there is legacy inline styling in `index.html`/`gamedev.html`).
-- Visual language: dark animated gradient body, `Press Start 2P` for headings/brand, `Gowun Dodum` for body copy, accent `#00AFDB`, translucent black cards with blur/glow.
+- **Bilingual on `index.html`, `gamedev.html` and demos**: write each text twice with `class="es"` and `class="en"` (`two(es, en)` in JS); `data-lang` on `<html>` picks one and the choice is saved.
+- **Bilingual on the old pages**: duplicate each block with `class="lang es active"` and `class="lang en"`. `switchLang()` in each page toggles `.active`; `.lang { display: none }` lives in `estilos.css`. If you add text, add both languages, or the other language keeps stale/empty content.
+- Old pages: Bootstrap 5.3 comes from CDN and is the base for navbar/carousel/buttons. Custom styles go in `estilos.css`; avoid new inline `style=""` (there is legacy inline styling in `games.html`).
+- Visual language: `index.html` background `#101114`, accent `#00AFDB`; `gamedev.html` background `#130d0e`, accent `#ff4d4d`; both use `Familjen Grotesk` titles, `Instrument Sans` body, `Press Start 2P` for the brand only.
+- Visual language (old pages): dark animated gradient body, `Press Start 2P` for headings/brand, `Gowun Dodum` for body copy, accent `#00AFDB`, translucent black cards with blur/glow.
 - Anchor navigation (`#inicio`, `#proyectos`, …) and `id` targets are shared with the CSS selectors — renaming an `id` breaks styling.
-- `gamedev.html` loads `js/scripts.js`, which does not exist in the repo (404, harmless today). Don't copy that script tag into new pages.
 
 ## Working on it
 
+- VS Code with the Live Server extension is installed ("Go Live" on `index.html`).
 - No Node/Python/PHP toolchain installed on this machine. Verify by opening the HTML directly, or serve statically and check with Chrome (installed at `C:\Program Files\Google\Chrome\Application\chrome.exe`, supports `--headless=new --screenshot`).
 - Preview one page: `start index.html` (Windows). For relative assets and iframe-based responsive checks, use a static server.
 - There are no tests or linters. Verification is manual: click through the flow, resize to ~360 px, and confirm both languages.

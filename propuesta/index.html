@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="es" data-lang="es" data-look="fusion">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Germán J.E. Dieser</title>
+<meta name="description" content="Portafolio de Germán J.E. Dieser, desarrollador Back-End y creador de videojuegos en Buenos Aires.">
+<link rel="icon" href="../favicon.ico">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@600;700&family=Instrument+Sans:wght@400;500;600&family=Press+Start+2P&family=Young+Serif&display=swap" rel="stylesheet">
+<style>
+/* ---------- 1. Los tres estilos: solo cambian estas variables ---------- */
+[data-look=faro]{color-scheme:dark;--bg:#0c2732;--panel:#123442;--ink:#f3efe4;--soft:#b3c6c9;--line:#2a4d5a;--accent:#ffd98a;--on:#1d2a2c;--title:'Young Serif',Georgia,serif;--size:clamp(2.5rem,6vw,4.4rem);--h2:clamp(1.9rem,4vw,2.7rem);--r:14px}
+[data-look=bloques]{color-scheme:light;--bg:#fff;--panel:#eef1fb;--ink:#171c3a;--soft:#4c5372;--line:#d3d9ee;--accent:#2f4fc4;--on:#fff;--title:'Familjen Grotesk',Arial,sans-serif;--size:clamp(2.7rem,7vw,5rem);--h2:clamp(2rem,4.4vw,3rem);--r:4px}
+[data-look=snake]{color-scheme:dark;--bg:#101114;--panel:#1b1d22;--ink:#f4f6f7;--soft:#b4babf;--line:#363a42;--accent:#00afdb;--on:#071317;--title:'Press Start 2P',monospace;--size:clamp(1.45rem,3.9vw,2.8rem);--h2:clamp(1.1rem,2.6vw,1.7rem);--r:0}
+[data-look=fusion]{color-scheme:dark;--bg:#101114;--panel:#1b1d22;--ink:#f4f6f7;--soft:#b4babf;--line:#363a42;--accent:#00afdb;--on:#071317;--title:'Familjen Grotesk',Arial,sans-serif;--size:clamp(2.7rem,7vw,5rem);--h2:clamp(2rem,4.4vw,3rem);--r:4px}
+
+/* ---------- 2. Base ---------- */
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'Instrument Sans',system-ui,sans-serif;overflow-x:clip}
+img,iframe{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3,p,ul{margin:0}
+h1,h2{font-family:var(--title);line-height:1.08;font-weight:700;text-wrap:balance}
+[data-look=faro] :is(h1,h2){font-weight:400}
+[data-look=snake] :is(h1,h2){line-height:1.45;font-weight:400}
+h2{font-size:var(--h2)}
+h3{font-size:1.2rem;line-height:1.3}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+[data-lang=es] .en,[data-lang=en] .es{display:none!important}
+.wrap{width:min(1200px,100% - 40px);margin-inline:auto}
+#scene{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
+
+/* ---------- 3. Barra superior ---------- */
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 90%,transparent);border-bottom:1px solid var(--line)}
+.bar{height:68px;display:flex;align-items:center;gap:16px}
+.brand{font-family:var(--title);font-size:1.3rem;text-decoration:none;margin-right:auto;position:relative;z-index:2}
+[data-look=snake] .brand,[data-look=fusion] .brand{font-family:'Press Start 2P',monospace;font-size:.9rem}
+nav{display:flex;gap:4px}
+nav a{padding:10px 13px;text-decoration:none;font-weight:500;border-radius:var(--r)}
+nav a:hover{background:var(--panel)}
+nav a[aria-current]{color:var(--accent)}
+.langs{display:flex;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--bg);z-index:2}
+.langs button{border:0;background:none;min-width:44px;height:42px;font-weight:600;font-size:.94rem}
+.langs [aria-pressed=true]{background:var(--accent);color:var(--on)}
+.burger{display:none;width:44px;height:44px;padding:0;border:1px solid var(--line);background:var(--bg);border-radius:var(--r);z-index:2;place-items:center}
+.burger i,.burger i::before,.burger i::after{content:'';display:block;width:20px;height:2px;background:currentColor;transition:transform .25s,background .15s}
+.burger i{position:relative}
+.burger i::before,.burger i::after{position:absolute;left:0}
+.burger i::before{transform:translateY(-6px)}
+.burger i::after{transform:translateY(6px)}
+.burger[aria-expanded=true] i{background:none}
+.burger[aria-expanded=true] i::before{transform:rotate(45deg)}
+.burger[aria-expanded=true] i::after{transform:rotate(-45deg)}
+[data-look=faro] .burger{border-radius:50%}
+:is([data-look=bloques],[data-look=fusion]) .burger{background:var(--accent);color:var(--on);border-color:var(--accent)}
+[data-look=snake] .burger{border:3px solid var(--accent);color:var(--accent)}
+[data-look=snake] .burger :is(i,i::before,i::after),[data-look=snake] .burger i::before,[data-look=snake] .burger i::after{height:4px}
+@media(max-width:900px){
+  .burger{display:grid}
+  nav{position:fixed;inset:69px 0 0;background:var(--bg);flex-direction:column;gap:0;padding:12px 20px 110px;overflow-y:auto;visibility:hidden;opacity:0;transform:translateY(-10px);transition:.22s}
+  nav.open{visibility:visible;opacity:1;transform:none}
+  nav a{font-family:var(--title);font-size:1.6rem;padding:15px 0;border-bottom:1px solid var(--line);border-radius:0}
+  [data-look=snake] nav a{font-size:1rem;padding:21px 0}
+}
+
+/* ---------- 4. Portada ---------- */
+.hero{min-height:calc(100svh - 69px);display:flex;align-items:center;padding-block:40px 120px}
+.hero .txt{max-width:600px}
+.hero h1{font-size:var(--size);margin-bottom:18px}
+.hero p{font-size:1.18rem;max-width:33em;color:var(--soft)}
+.who{display:flex;align-items:center;gap:14px;margin-bottom:22px;font-weight:600}
+.who img{width:64px;height:64px;border-radius:50%;object-fit:cover}
+[data-look=snake] .who img,[data-look=bloques] .who img,[data-look=fusion] .who img{border-radius:var(--r)}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border:1px solid var(--ink);border-radius:var(--r);background:var(--bg);text-decoration:none;font-weight:600}
+.btn.main{background:var(--accent);border-color:var(--accent);color:var(--on)}
+.btn:hover{filter:brightness(1.1)}
+[data-look=faro] .hero p{color:var(--ink)}
+.tip{margin-top:24px!important;font-size:.95rem!important}
+@media(max-width:700px){.hero{align-items:flex-start;padding-block:32px 300px}.hero p{font-size:1.05rem}.hero .tip{max-width:56%}}
+
+/* ---------- 5. Secciones ---------- */
+.sec{background:var(--bg);padding-block:clamp(56px,8vw,104px);border-top:1px solid var(--line)}
+.sec.alt{background:var(--panel)}
+/* Fusión: los cubos se ven apenas detrás de las secciones. Más % = menos transparencia */
+[data-look=fusion]{--veil:84%}
+[data-look=fusion] .sec{background:color-mix(in srgb,var(--bg) var(--veil),transparent)}
+[data-look=fusion] :is(.sec.alt,footer){background:color-mix(in srgb,var(--panel) var(--veil),transparent)}
+.head{display:grid;gap:12px;margin-bottom:36px;max-width:680px}
+.head p{color:var(--soft)}
+.projects{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:36px 24px}
+.projects article{grid-column:span 2}
+.projects article:is(:nth-child(-n+2),:nth-child(n+6)){grid-column:span 3}
+@media(max-width:900px){.projects article:is(:nth-child(n),:nth-child(-n+2)){grid-column:span 3}}
+@media(max-width:620px){.projects article:is(:nth-child(n),:nth-child(-n+2)){grid-column:1/-1}}
+.media{position:relative;aspect-ratio:16/9;width:100%;border:0;padding:0;overflow:hidden;border-radius:var(--r);background:var(--panel);display:block}
+.media :is(img,iframe){width:100%;height:100%;object-fit:cover;border:0;transition:transform .4s}
+.media:hover img{transform:scale(1.04)}
+.play{position:absolute;left:14px;bottom:14px;width:48px;height:48px;background:var(--accent);border-radius:var(--r);display:grid;place-items:center}
+[data-look=faro] .play{border-radius:50%}
+.play::after{content:'';border:9px solid transparent;border-left:14px solid var(--on);border-right:0;margin-left:3px}
+.projects h3{margin:16px 0 4px}
+.projects p{color:var(--soft)}
+.meta{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:8px;font-size:.95rem}
+.meta a{font-weight:600;padding-block:6px}
+.meta span{padding-block:6px;color:var(--soft)}
+.about{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(32px,6vw,80px)}
+.about p+p{margin-top:16px}
+.about h2{margin-bottom:22px}
+.edu{list-style:none;padding:0;border-top:1px solid var(--line)}
+.edu li{display:grid;grid-template-columns:7.5em 1fr;gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
+.edu span{color:var(--soft)}
+.tech{display:grid;grid-template-columns:repeat(auto-fit,minmax(84px,1fr));gap:26px 12px;margin-top:56px;text-align:center;font-size:.95rem}
+.tech img{height:46px;margin:0 auto 8px;object-fit:contain}
+[data-look=bloques] .tech .inv{filter:invert(1)}
+@media(max-width:800px){.about{grid-template-columns:1fr}}
+.strip{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px;scrollbar-color:var(--accent) transparent}
+.strip>*{flex:0 0 min(440px,84%);scroll-snap-align:start}
+.strip .cert{aspect-ratio:7/5;object-fit:contain;background:var(--bg);border-radius:var(--r)}
+.row{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:28px}
+.arrows{display:flex;gap:8px}
+.arrows button{width:46px;height:46px;border:1px solid var(--line);background:var(--bg);border-radius:var(--r);font-size:1.2rem}
+.sec h2.sub{margin-top:0}
+.sec .gap{margin-top:72px}
+.three{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:240px;gap:14px}
+.three img{width:100%;height:100%;object-fit:cover;border-radius:var(--r)}
+.three img:nth-child(1),.three img:nth-child(4){grid-column:span 2}
+@media(max-width:700px){.three{grid-template-columns:1fr 1fr;grid-auto-rows:180px}}
+
+/* ---------- 6. Contacto y pie ---------- */
+.contact{min-height:78svh;display:flex;align-items:center;padding-block:80px}
+.contact h2{font-size:var(--size);max-width:11em}
+.contact p{margin-top:16px;color:var(--soft);max-width:30em}
+@media(max-width:700px){.contact{align-items:flex-start;padding-bottom:300px}}
+footer{background:var(--panel);border-top:1px solid var(--line);padding-block:48px 110px}
+.foot{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:32px}
+.foot ul{list-style:none;padding:0}
+.foot li a{display:inline-block;padding:7px 0;text-decoration:none}
+.foot li a:hover{color:var(--accent);text-decoration:underline}
+.foot h3{font-size:1rem;margin-bottom:6px}
+.foot p{color:var(--soft);margin-top:8px}
+.end{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:36px;padding-top:20px;border-top:1px solid var(--line);color:var(--soft);font-size:.95rem}
+@media(max-width:700px){.foot{grid-template-columns:1fr 1fr}.foot>:first-child{grid-column:1/-1}}
+
+/* ---------- 7. Selector de ejemplos (solo de la demo) ---------- */
+.pick{position:fixed;z-index:30;left:50%;bottom:16px;transform:translateX(-50%);display:flex;padding:5px;gap:3px;background:#fff;color:#16181d;border-radius:12px;box-shadow:0 6px 28px #0006;font-size:.94rem;font-weight:600;max-width:calc(100% - 20px)}
+.pick button{border:0;background:none;color:#16181d;height:44px;padding:0 clamp(9px,3vw,15px);border-radius:8px}
+.pick [aria-pressed=true]{background:#16181d;color:#fff}
+.pick :focus-visible{outline-color:#2f4fc4}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<canvas id="scene" aria-hidden="true"></canvas>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#inicio">GDieser</a>
+    <nav id="menu" aria-label="Principal">
+      <a href="#proyectos"><span class="es">Proyectos</span><span class="en">Projects</span></a>
+      <a href="#sobre-mi"><span class="es">Sobre mí</span><span class="en">About</span></a>
+      <a href="#cursos"><span class="es">Cursos</span><span class="en">Courses</span></a>
+      <a href="#gamedev">Game dev</a>
+      <a href="#contacto"><span class="es">Contacto</span><span class="en">Contact</span></a>
+    </nav>
+    <div class="langs" role="group" aria-label="Idioma / Language">
+      <button type="button" data-set="es" aria-label="Español">ES</button>
+      <button type="button" data-set="en" aria-label="English">EN</button>
+    </div>
+    <button class="burger" type="button" aria-controls="menu" aria-expanded="false" aria-label="Menú"><i></i></button>
+  </div>
+</header>
+
+<main>
+  <section id="inicio" class="hero" data-scene>
+    <div class="wrap"><div class="txt">
+      <div class="who">
+        <img src="https://avatars.githubusercontent.com/u/108766666?s=160&v=4" alt="Germán Dieser" width="64" height="64">
+        <span>Back-End Developer<br><span style="color:var(--soft);font-weight:400">Buenos Aires, Argentina</span></span>
+      </div>
+      <h1>Germán J.E. Dieser</h1>
+      <p class="es">Desarrollo aplicaciones con C#, Java y SQL Server. También hago videojuegos con Unity y modelos 3D en Blender.</p>
+      <p class="en">I build applications with C#, Java and SQL Server. I also make video games in Unity and 3D models in Blender.</p>
+      <div class="acts">
+        <a class="btn main" href="#proyectos"><span class="es">Ver proyectos</span><span class="en">See projects</span></a>
+        <a class="btn" target="_blank" rel="noopener" href="https://drive.google.com/file/d/1tUmxz62Cwi7BgajZwTNv-chbdRgiPQu-/view?usp=sharing"><span class="es">Currículum</span><span class="en">Résumé</span></a>
+      </div>
+      <p class="tip" id="tip"></p>
+    </div></div>
+  </section>
+
+  <section id="proyectos" class="sec"><div class="wrap">
+    <div class="head">
+      <h2><span class="es">Proyectos</span><span class="en">Projects</span></h2>
+      <p class="es">Android, web, escritorio, consola y juegos. Cada uno con su video y su código.</p>
+      <p class="en">Android, web, desktop, console and games. Each with its demo and source code.</p>
+    </div>
+    <div class="projects" id="grid"></div>
+  </div></section>
+
+  <section id="sobre-mi" class="sec alt"><div class="wrap">
+    <div class="about">
+      <div class="es">
+        <h2>Sobre mí</h2>
+        <p>Soy desarrollador Back-End, recibido de Técnico Universitario en Programación en la UTN-FRGP en 2026. Me especializo en back-end y bases de datos con SQL Server.</p>
+        <p>Me capacito de manera continua en Platzi y Talento Tech, y estoy ampliando mis habilidades en diseño y desarrollo de videojuegos con Unity.</p>
+        <p>Busco nuevos proyectos y oportunidades para seguir aprendiendo y aportar valor a cada equipo del que forme parte.</p>
+      </div>
+      <div class="en">
+        <h2>About me</h2>
+        <p>I'm a Back-End developer. I completed the University Technician in Programming degree at UTN-FRGP in 2026, and I specialize in back-end and SQL Server databases.</p>
+        <p>I train continuously on Platzi and Talento Tech, and I'm expanding my skills in game design and development with Unity.</p>
+        <p>I'm looking for new projects and opportunities to keep learning and add value to every team I join.</p>
+      </div>
+      <ul class="edu">
+        <li><span>2024–2026</span><div><h3>UTN-FRGP</h3><div class="es">Tecnicatura Universitaria en Programación</div><div class="en">University Technician in Programming</div></div></li>
+        <li><span><span class="es">2024–hoy</span><span class="en">2024–now</span></span><div><h3>Talento Tech</h3><div class="es">Python, Unity y testing</div><div class="en">Python, Unity and testing</div></div></li>
+        <li><span><span class="es">Presente</span><span class="en">Present</span></span><div><h3>Platzi</h3><div class="es">Back-End con C# y Java, inglés y Unity</div><div class="en">Back-End with C# and Java, English and Unity</div></div></li>
+      </ul>
+    </div>
+    <div class="tech" id="tech"></div>
+  </div></section>
+
+  <section id="cursos" class="sec"><div class="wrap">
+    <div class="row"><h2><span class="es">Certificados</span><span class="en">Certificates</span></h2><div class="arrows" data-for="certs"></div></div>
+    <div class="strip" id="certs" tabindex="0"></div>
+    <div class="row gap"><h2><span class="es">Tutoriales de C++</span><span class="en">C++ tutorials</span></h2><div class="arrows" data-for="tuts"></div></div>
+    <div class="head">
+      <p class="es">Escribo los guiones, diseño las animaciones y grabo la voz. Estos videos son para la Cátedra de Programación 1.</p>
+      <p class="en">I write the scripts, design the animations and record the voiceover. I made these videos for the Programming 1 course.</p>
+    </div>
+    <div class="strip" id="tuts" tabindex="0"></div>
+  </div></section>
+
+  <section id="gamedev" class="sec alt"><div class="wrap">
+    <div class="head">
+      <h2>Game dev & 3D</h2>
+      <p class="es">Modelos hechos en Blender. Mollitiam, mi shooter en Unity, se puede jugar en el navegador.</p>
+      <p class="en">Models made in Blender. Mollitiam, my Unity shooter, is playable in the browser.</p>
+      <div class="acts" style="margin-top:6px">
+        <a class="btn main" href="https://mollitiam-topdown.netlify.app/" target="_blank" rel="noopener"><span class="es">Jugar Mollitiam</span><span class="en">Play Mollitiam</span></a>
+        <a class="btn" href="../gamedev.html"><span class="es">Ver todo</span><span class="en">See all</span></a>
+      </div>
+    </div>
+    <div class="three">
+      <img loading="lazy" src="../images/3D/Img5.png" alt="Radio retro 3D">
+      <img loading="lazy" src="../images/3D/Img3.JPG" alt="Oso de peluche 3D">
+      <img loading="lazy" src="../images/3D/Img4.JPG" alt="Tripulante 3D">
+      <img loading="lazy" src="../images/3D/Img2.png" alt="Papá Noel y reno 3D">
+      <img loading="lazy" src="../images/3D/Img1.png" alt="Personaje flor 3D" style="grid-column:span 2;object-position:50% 80%">
+    </div>
+  </div></section>
+
+  <section id="contacto" class="contact" data-scene><div class="wrap">
+    <h2><span class="es">¿Trabajamos juntos?</span><span class="en">Shall we work together?</span></h2>
+    <p>germandieser@gmail.com</p>
+    <div class="acts">
+      <a class="btn main" href="mailto:germandieser@gmail.com"><span class="es">Escribirme</span><span class="en">Email me</span></a>
+      <button class="btn" type="button" id="copy"><span class="es">Copiar mail</span><span class="en">Copy email</span></button>
+    </div>
+  </div></section>
+</main>
+
+<footer><div class="wrap">
+  <div class="foot">
+    <div><a class="brand" href="#inicio">GDieser</a>
+      <p class="es">Back-End Developer y creador de videojuegos.<br>Buenos Aires, Argentina.</p>
+      <p class="en">Back-End Developer and game maker.<br>Buenos Aires, Argentina.</p></div>
+    <div><h3><span class="es">Secciones</span><span class="en">Sections</span></h3><ul>
+      <li><a href="#proyectos"><span class="es">Proyectos</span><span class="en">Projects</span></a></li>
+      <li><a href="#sobre-mi"><span class="es">Sobre mí</span><span class="en">About</span></a></li>
+      <li><a href="#cursos"><span class="es">Cursos</span><span class="en">Courses</span></a></li>
+      <li><a href="../gamedev.html">Game dev</a></li></ul></div>
+    <div><h3><span class="es">Redes</span><span class="en">Social</span></h3><ul>
+      <li><a target="_blank" rel="noopener" href="https://github.com/GDieser">GitHub</a></li>
+      <li><a target="_blank" rel="noopener" href="https://www.linkedin.com/in/german-dieser/">LinkedIn</a></li>
+      <li><a target="_blank" rel="noopener" href="https://www.instagram.com/ger_ed18/">Instagram</a></li></ul></div>
+  </div>
+  <div class="end"><span>© <span id="year">2026</span> Germán J.E. Dieser</span><a href="#inicio"><span class="es">Volver arriba</span><span class="en">Back to top</span></a></div>
+</div></footer>
+
+<div class="pick" role="group" aria-label="Ejemplos de estilo">
+  <button type="button" data-pick="fusion">Fusión</button>
+  <button type="button" data-pick="faro">Faro</button>
+  <button type="button" data-pick="bloques">Bloques</button>
+  <button type="button" data-pick="snake">Snake</button>
+</div>
+
+<script>
+{
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const root = document.documentElement, params = new URLSearchParams(location.search);
+const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch {} } };
+const two = (es, en) => `<span class="es">${es}</span><span class="en">${en}</span>`;
+
+/* ---------- Contenido: para sumar un proyecto, agregá una línea ---------- */
+const gh = 'https://github.com/GDieser/';
+const projects = [
+  { t: 'RecetarIA', yt: 'phgTuNdSl_w', es: 'Aplicación Android que usa IA para ayudarte a la hora de cocinar.', en: 'Android app that uses AI to help you when cooking.', tech: 'Java, SQL', code: gh + 'RecetarIA' },
+  { t: two('Plataforma de cursos', 'Course platform'), yt: 'BV4AspAs6wc', es: 'Venta, administración y cursado para alumnos y creadores de contenido.', en: 'Sales, administration and coursework for students and content creators.', tech: '.NET, SQL', code: gh + 'tpc-equipo-12A' },
+  { t: 'Mollitiam 2D', yt: 'Itcx17NpBfM', es: 'Shooter top-down de ambientación zombie, hecho para Talento Tech.', en: 'Zombie-themed top-down shooter, made for Talento Tech.', tech: 'Unity, C#', code: gh + 'Talento-Tech---Unity-2D', web: 'https://mollitiam-topdown.netlify.app/' },
+  { t: 'To-Do Games', img: '../images/ToDo.PNG', es: 'Sitio que reúne los juegos de los compañeros del curso de Unity 2D.', en: 'Site that gathers the games made by my Unity 2D classmates.', tech: 'HTML, CSS, Bootstrap', code: gh + 'To-Do-Games', web: 'https://todo-games.vercel.app/' },
+  { t: 'E-commerce WinForms', yt: '6BsEM_OYYv8', es: 'Aplicación de escritorio para la gestión de artículos.', en: 'Desktop application for managing products.', tech: 'C#, .NET Framework, SQL', code: gh + 'tp-winform-equipo-12A' },
+  { t: two('Gestión de gimnasio', 'Gym management'), yt: 'eamG_5mSrFk', es: 'App de consola para clientes, pagos, rutinas y entrenadores.', en: 'Console app for clients, payments, routines and trainers.', tech: 'C++', code: gh + 'TPI-PII-2024-Final-Aprobado-' },
+  { t: 'Embaucado', yt: 'Xqp6Nh_WNFg', es: 'Juego de cartas en consola, proyecto final de Programación 1.', en: 'Console card game, final project for Programming 1.', tech: 'C++', code: gh + 'Embaucados-TPI-Remake' },
+];
+/* El video real se carga recién al hacer clic: la página abre mucho más rápido */
+const video = (id, name) => `<button type="button" class="media" data-yt="${id}" aria-label="Video: ${name}"><img loading="lazy" src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt=""><span class="play"></span></button>`;
+$('#grid').innerHTML = projects.map(p => `<article>
+  ${p.yt ? video(p.yt, p.t.replace(/<[^>]+>/g, ' ')) : `<a class="media" href="${p.web}" target="_blank" rel="noopener"><img loading="lazy" src="${p.img}" alt="${p.t}"></a>`}
+  <h3>${p.t}</h3><p>${two(p.es, p.en)}</p>
+  <div class="meta"><span>${p.tech}</span><a href="${p.code}" target="_blank" rel="noopener">${two('Código', 'Code')}</a>${p.web ? `<a href="${p.web}" target="_blank" rel="noopener">${two('Abrir', 'Open')}</a>` : ''}</div></article>`).join('');
+$('#tech').innerHTML = [['C++', 1], ['C#', 2], ['Java', 14], ['SQL', 3], ['HTML', 4], ['CSS', 5], ['Git', 6], ['GitHub', 7, 1], ['Python', 8], ['Unity', 9, 1], ['Blender', 10]]
+  .map(([n, i, inv]) => `<div><img src="../icons/logo${i}.png" alt="" class="${inv ? 'inv' : ''}">${n}</div>`).join('');
+$('#certs').innerHTML = [['SQLMax.jpg', 'Bases de Datos SQL'], ['CSharp1.jpg', 'C# Nivel 1'], ['PrograMax.PNG', 'Programación'], ['GitGithub.PNG', 'Git y GitHub'], ['PlatziSQL.PNG', 'SQL, Platzi'], ['PlatziCsharp1.png', 'C#, Platzi'], ['PlatziUnity.png', 'Unity, Platzi'], ['Unity2D.PNG', 'Unity 2D'], ['Python.PNG', 'Python']]
+  .map(([f, a]) => `<img class="cert" loading="lazy" src="../images/certificate/${f}" alt="Certificado: ${a}">`).join('');
+$('#tuts').innerHTML = ['2MjnhlVEl50', 'xAAmSNFL4HA', 'W-EmdRXxyPU', 'oS0W8lGZgkA', 'agBfJXHV2oE', 'JMalWiYvYTw'].map((id, i) => video(id, 'Tutorial C++ ' + (i + 1))).join('');
+$$('.arrows').forEach(a => {
+  a.innerHTML = '<button type="button" aria-label="Anterior / Previous">←</button><button type="button" aria-label="Siguiente / Next">→</button>';
+  const s = document.getElementById(a.dataset.for);
+  [...a.children].forEach((b, i) => b.onclick = () => s.scrollBy({ left: (i ? 1 : -1) * (s.firstElementChild.offsetWidth + 18), behavior: 'smooth' }));
+});
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-yt]'); if (!b) return;
+  const id = b.dataset.yt;
+  /* YouTube no reproduce videos embebidos si el HTML se abre como archivo */
+  if (location.protocol === 'file:') { window.open('https://www.youtube.com/watch?v=' + id, '_blank', 'noopener'); return; }
+  const d = document.createElement('div'); d.className = 'media';
+  d.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1" title="YouTube" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
+  b.replaceWith(d);
+});
+$('#year').textContent = new Date().getFullYear();
+$('#copy').onclick = async () => {
+  const b = $('#copy'), old = b.innerHTML;
+  try { await navigator.clipboard.writeText('germandieser@gmail.com'); b.innerHTML = two('Copiado', 'Copied'); setTimeout(() => b.innerHTML = old, 1600); } catch {}
+};
+
+/* ---------- Idioma ---------- */
+const tips = {
+  faro: ['Mové el cursor para apuntar la luz. Hacé clic en el cielo para encender estrellas.', 'Move the pointer to aim the light. Click the sky to light up stars.'],
+  bloques: ['Mové el cursor para levantar los bloques. Hacé clic para lanzar una onda.', 'Move the pointer to raise the blocks. Click to send a wave.'],
+  fusion: ['Mové el cursor para levantar los bloques. Hacé clic para lanzar una onda.', 'Move the pointer to raise the blocks. Click to send a wave.'],
+  snake: ['La serpiente sigue tu cursor. Hacé clic para dejarle una manzana.', 'The snake follows your pointer. Click to drop an apple.'],
+};
+const tip = () => $('#tip').textContent = tips[root.dataset.look][root.dataset.lang === 'es' ? 0 : 1];
+function setLang(l) {
+  root.lang = root.dataset.lang = l; store.set('lang', l);
+  $$('.langs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.set === l)); tip();
+}
+$$('.langs button').forEach(b => b.onclick = () => setLang(b.dataset.set));
+
+/* ---------- Menú hamburguesa ---------- */
+const menu = $('#menu'), burger = $('.burger');
+function toggle(open) {
+  menu.classList.toggle('open', open); burger.setAttribute('aria-expanded', open);
+  document.body.style.overflow = open ? 'hidden' : '';
+}
+burger.onclick = () => toggle(!menu.classList.contains('open'));
+menu.onclick = e => { if (e.target.closest('a')) toggle(false); };
+addEventListener('keydown', e => { if (e.key === 'Escape' && menu.classList.contains('open')) { toggle(false); burger.focus(); } });
+matchMedia('(min-width:901px)').addEventListener('change', () => toggle(false));
+const spy = new IntersectionObserver(es => es.forEach(e => {
+  const a = $(`nav a[href="#${e.target.id}"]`); if (!a) return;
+  e.isIntersecting ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current');
+}), { rootMargin: '-45% 0px -54%' });
+$$('main section').forEach(s => spy.observe(s));
+
+/* ---------- Fondos interactivos ---------- */
+const cv = $('#scene'), g = cv.getContext('2d'), still = matchMedia('(prefers-reduced-motion: reduce)');
+let W, H, scene, last = 0; const P = { x: 0, y: 0, t: -1e9 };
+const TAU = Math.PI * 2, clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const poly = (c, ...p) => { g.fillStyle = c; g.beginPath(); for (let i = 0; i < p.length; i += 2) g.lineTo(p[i], p[i + 1]); g.fill(); };
+const idle = t => t - P.t > 3500;
+
+const scenes = {
+  /* Faro: inspirado en el render 3D de Germán */
+  faro() {
+    let ang = -2.7, boat = W * .3, added = [];
+    const small = W < 760, sea = H * (small ? .84 : .76), k = small ? clamp(H / 2000, .32, .55) : clamp(H / 900, .65, 1.15);
+    const lx = W * (small ? .72 : .8), base = sea - 30 * k, ly = base - 350 * k;
+    const stars = Array.from({ length: Math.round(W * H / 6500) }, () => ({ x: Math.random() * W, y: Math.random() * sea * .97, r: .5 + Math.random() * 1.2, p: Math.random() * TAU }));
+    const lit = (x, y) => { let d = Math.abs(Math.atan2(y - ly, x - lx) - ang) % TAU; if (d > Math.PI) d = TAU - d; return clamp(1 - d / .17, 0, 1); };
+    return {
+      click(x, y) { if (y < sea) { added.push({ x, y }); if (added.length > 24) added.shift(); } },
+      draw(t, dt) {
+        const goal = idle(t) ? (small ? -3.05 : -2.75) + Math.sin(t / 2600) * (small ? .16 : .38) : Math.atan2(P.y - ly, P.x - lx);
+        ang += Math.atan2(Math.sin(goal - ang), Math.cos(goal - ang)) * Math.min(1, dt * 5);
+        let s = g.createLinearGradient(0, 0, 0, sea); s.addColorStop(0, '#0a1f2b'); s.addColorStop(1, '#1f5365'); g.fillStyle = s; g.fillRect(0, 0, W, sea);
+        for (const q of stars) { const l = lit(q.x, q.y); g.globalAlpha = clamp(.3 + .2 * Math.sin(t / 900 + q.p) + l, 0, 1); g.fillStyle = l > .1 ? '#ffe9b5' : '#d5e6e8'; g.beginPath(); g.arc(q.x, q.y, q.r + l * 1.5, 0, TAU); g.fill(); }
+        g.globalAlpha = .45; g.strokeStyle = '#ffd98a'; g.lineWidth = 1; g.beginPath(); added.forEach(a => g.lineTo(a.x, a.y)); g.stroke(); g.globalAlpha = 1;
+        for (const a of added) { g.fillStyle = '#ffe9b5'; g.beginPath(); for (let i = 0; i < 8; i++) { const r = i % 2 ? 2 : 8, b = i * TAU / 8; g.lineTo(a.x + Math.cos(b) * r, a.y + Math.sin(b) * r); } g.fill(); }
+        poly('#1a4555', 0, sea, 0, sea - 34 * k, W * .1, sea - 62 * k, W * .2, sea - 26 * k, W * .32, sea - 48 * k, W * .46, sea);
+        s = g.createLinearGradient(0, sea, 0, H); s.addColorStop(0, '#17495a'); s.addColorStop(1, '#0a2029'); g.fillStyle = s; g.fillRect(0, sea, W, H - sea);
+        /* reflejos del agua, encendidos por el haz */
+        for (let y = sea + 7, n = 0; y < H; y += 8 + n * 1.6, n++) for (let x = -(n * 37 % 90); x < W; x += 92 + n * 7) {
+          const xx = x + Math.sin(t / 1500 + n + x) * 14, l = lit(xx, y); g.globalAlpha = .16 + l * .7; g.fillStyle = l > .05 ? '#ffe2a0' : '#7fb0b8'; g.fillRect(xx, y, 24 + n * 4, 1.6);
+        } g.globalAlpha = 1;
+        /* barquito */
+        const to = idle(t) ? W * (.3 + .15 * Math.sin(t / 9000)) : clamp(P.x, 40, lx - 210 * k); boat += (to - boat) * Math.min(1, dt * .5);
+        const by = sea + (H - sea) * .36 + Math.sin(t / 700) * 2; g.save(); g.translate(boat, by); g.rotate(Math.sin(t / 900) * .05);
+        poly('#d8412f', -26, 0, 26, 0, 17, 13, -18, 13); poly('#f3efe4', 0, -44, 0, -4, 23, -4); poly('#c5cfc9', -3, -36, -3, -4, -19, -4); g.restore();
+        /* haz de luz */
+        const far = Math.hypot(W, H); g.save(); g.translate(lx, ly); g.rotate(ang); s = g.createLinearGradient(0, 0, far * .5, 0); s.addColorStop(0, 'rgba(255,226,160,.62)'); s.addColorStop(1, 'rgba(255,226,160,0)');
+        for (const a of [.15, .08]) poly(s, 0, -5 * k, far, -Math.tan(a) * far, far, Math.tan(a) * far, 0, 5 * k); g.restore();
+        /* isla y faro */
+        g.save(); g.translate(lx, base); g.scale(k, k);
+        poly('#31434a', -190, 34, -130, 74, 20, 92, 170, 66, 215, 28); poly('#22333a', 20, 92, 170, 66, 215, 28, 40, 40);
+        poly('#2f6b45', -200, 32, -120, 2, 40, -10, 170, 6, 222, 28, 60, 48, -90, 50); poly('#24543a', 60, 48, 222, 28, 170, 6, 50, 14);
+        poly('#e9e2d2', -112, -50, -46, -50, -46, 14, -112, 14); poly('#b5402f', -122, -48, -80, -86, -36, -48); poly('#ffe2a0', -94, -32, -72, -32, -72, -10, -94, -10);
+        for (let i = 0; i < 6; i++) { const a = 46 - i * 3.6, b = a - 3.6, y = 10 - i * 50; poly(i % 2 ? '#f0e9da' : '#d8412f', -a, y, a, y, b, y - 50, -b, y - 50); poly(i % 2 ? '#bfc4bd' : '#97291f', a * .25, y, a, y, b, y - 50, b * .25, y - 50); }
+        poly('#1d2b31', -34, -290, 34, -290, 34, -300, -34, -300); poly('#fff1c9', -17, -300, 17, -300, 17, -338, -17, -338);
+        g.strokeStyle = '#1d2b31'; g.lineWidth = 3; for (const x of [-17, 0, 17]) { g.beginPath(); g.moveTo(x, -300); g.lineTo(x, -338); g.stroke(); }
+        poly('#d8412f', -26, -338, 26, -338, 0, -368); g.restore();
+        s = g.createRadialGradient(lx, ly + 30 * k, 0, lx, ly + 30 * k, 80 * k); s.addColorStop(0, 'rgba(255,236,184,.75)'); s.addColorStop(1, 'rgba(255,226,160,0)'); g.fillStyle = s; g.fillRect(lx - 90 * k, ly - 60 * k, 180 * k, 180 * k);
+      }
+    };
+  },
+  /* Bloques: grilla isométrica con resortes */
+  fusion: () => scenes.bloques([[24, 26, 31], [0, 175, 219], [150, 232, 250], [255, 77, 77]], '#2a2d34'),
+  bloques(pal = [[240, 243, 253], [72, 104, 222], [255, 112, 92]], gap = '#fff') {
+    const w = W < 760 ? 44 : 60, h = w / 2, cells = [], waves = [];
+    for (let r = -1; r * h / 2 < H + 90; r++) for (let c = -1; c * w < W + w; c++) cells.push({ x: c * w + (r & 1 ? w / 2 : 0), y: r * h / 2, z: 0, v: 0 });
+    const mix = (z, m) => { const n = pal.length - 1, i = Math.min(n - 1, Math.floor(z * n)), a = pal[i], b = pal[i + 1], u = z * n - i; return `rgb(${a.map((v, j) => Math.round((v + (b[j] - v) * u) * m))})`; };
+    return {
+      click(x, y, t) { waves.push({ x, y, t }); if (waves.length > 5) waves.shift(); },
+      draw(t, dt) {
+        const auto = idle(t), px = auto ? W * (.74 + .16 * Math.cos(t / 2300)) : P.x, py = auto ? H * (W < 760 ? .8 + .06 * Math.sin(t / 1700) : .55 + .25 * Math.sin(t / 1700)) : P.y, R = W < 760 ? 130 : 230;
+        g.fillStyle = gap; g.fillRect(0, 0, W, H); const step = Math.min(dt, .033);
+        for (const c of cells) {
+          const d = Math.hypot(c.x - px, (c.y - py) * 1.7); let goal = d < R ? (Math.cos(d / R * Math.PI) + 1) / 2 : 0;
+          for (const q of waves) { const f = Math.hypot(c.x - q.x, (c.y - q.y) * 1.7) - (t - q.t) * .55; if (Math.abs(f) < 80) goal = Math.max(goal, (1 - Math.abs(f) / 80) * clamp(1 - (t - q.t) / 2600, 0, 1)); }
+          c.v += ((goal - c.z) * 90 - c.v * 11) * step; c.z += c.v * step;
+          const z = clamp(c.z, 0, 1), u = z * w * 1.15, x = c.x, y = c.y - u, a = w / 2 - 1, b = h / 2 - .5;
+          if (u > .6) { poly(mix(z, .82), x - a, y, x, y + b, x, y + b + u, x - a, y + u); poly(mix(z, .66), x + a, y, x, y + b, x, y + b + u, x + a, y + u); }
+          poly(mix(z, 1), x - a, y, x, y - b, x + a, y, x, y + b);
+        }
+      }
+    };
+  },
+  /* Snake: homenaje a games.html */
+  snake() {
+    const S = W < 760 ? 22 : 30, cols = Math.ceil(W / S), rows = Math.ceil(H / S); let acc = 0, dir = [1, 0], apples = [];
+    const body = Array.from({ length: 9 }, (_, i) => [Math.floor(cols * .72) - i, Math.floor(rows * .72)]);
+    const drop = () => apples.push([Math.floor(cols * (.55 + Math.random() * .4)), Math.floor(rows * (.2 + Math.random() * .65))]); drop(); drop(); drop();
+    const sq = (c, x, y, m = 2) => { g.fillStyle = c; g.fillRect(x * S + m, y * S + m, S - m * 2, S - m * 2); };
+    function move(t) {
+      const [x, y] = body[0]; let goal;
+      if (!idle(t)) goal = [Math.floor(P.x / S), Math.floor(P.y / S)];
+      if (!goal || (goal[0] === x && goal[1] === y)) goal = apples.slice().sort((a, b) => Math.hypot(a[0] - x, a[1] - y) - Math.hypot(b[0] - x, b[1] - y))[0];
+      const ways = [[1, 0], [-1, 0], [0, 1], [0, -1]].filter(d => !(d[0] === -dir[0] && d[1] === -dir[1]));
+      const cost = d => { const a = x + d[0], b = y + d[1]; return Math.abs(goal[0] - a) + Math.abs(goal[1] - b) + (body.some(q => q[0] === a && q[1] === b) ? 99 : 0) + (a < 0 || b < 0 || a >= cols || b >= rows ? 999 : 0) + (d === dir ? -.1 : 0); };
+      dir = ways.sort((a, b) => cost(a) - cost(b))[0]; const n = [clamp(x + dir[0], 0, cols - 1), clamp(y + dir[1], 0, rows - 1)]; body.unshift(n);
+      const i = apples.findIndex(a => a[0] === n[0] && a[1] === n[1]);
+      if (i >= 0) { apples.splice(i, 1); if (apples.length < 3) drop(); if (body.length > 36) body.pop(); } else body.pop();
+    }
+    return {
+      click(x, y) { apples.push([Math.floor(x / S), Math.floor(y / S)]); if (apples.length > 12) apples.shift(); },
+      draw(t, dt) {
+        acc += dt; if (acc > .095) { acc = 0; move(t); }
+        g.fillStyle = '#101114'; g.fillRect(0, 0, W, H);
+        g.fillStyle = '#1a1c21'; for (let y = 0; y < rows; y++) for (let x = y & 1; x < cols; x += 2) g.fillRect(x * S, y * S, S, S);
+        for (const [x, y] of apples) { sq('#ff4d4d', x, y, 4); g.fillStyle = '#ffb3a8'; g.fillRect(x * S + 7, y * S + 7, S / 6, S / 6); g.fillStyle = '#58c26a'; g.fillRect(x * S + S / 2, y * S, S / 5, S / 4); }
+        body.forEach(([x, y], i) => sq(i ? (i & 1 ? '#00afdb' : '#0797bd') : '#6fe0fb', x, y, i ? 2 : 0));
+        const [x, y] = body[0], [a, b] = dir, e = S / 5; g.fillStyle = '#101114';
+        for (const s of [-1, 1]) g.fillRect(x * S + S / 2 + a * e - b * s * e - e / 2, y * S + S / 2 + b * e + a * s * e - e / 2, e, e);
+      }
+    };
+  }
+};
+function build() {
+  const d = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = cv.clientHeight; cv.width = W * d; cv.height = H * d; g.setTransform(d, 0, 0, d, 0, 0);
+  scene = scenes[root.dataset.look](); if (still.matches) freeze();
+}
+const freeze = () => { for (let i = 0; i < 30; i++) scene.draw(performance.now(), .033); };
+/* Se anima con la portada o el contacto a la vista; en Fusión, siempre */
+const seen = new Set(), watch = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)));
+$$('[data-scene]').forEach(s => watch.observe(s));
+function loop(t) { const dt = Math.min(.05, (t - last) / 1000); last = t; if ((seen.size || root.dataset.look === 'fusion') && !still.matches) scene.draw(t, dt); requestAnimationFrame(loop); }
+const point = e => { P.x = e.clientX; P.y = e.clientY; P.t = performance.now(); };
+addEventListener('pointermove', point, { passive: true });
+addEventListener('pointerdown', e => {
+  point(e); if (e.target.closest(root.dataset.look === 'fusion' ? 'main, footer' : '[data-scene]') && !e.target.closest('a,button')) { scene.click(e.clientX, e.clientY, performance.now()); if (still.matches) freeze(); }
+}, { passive: true });
+let wait, oldW = innerWidth, oldH = innerHeight;
+addEventListener('resize', () => { /* ignora la barra del navegador móvil al hacer scroll */
+  if (innerWidth === oldW && Math.abs(innerHeight - oldH) < 130) return; oldW = innerWidth; oldH = innerHeight; clearTimeout(wait); wait = setTimeout(build, 120);
+});
+function setLook(l) {
+  root.dataset.look = l; store.set('look', l); $$('.pick button').forEach(b => b.setAttribute('aria-pressed', b.dataset.pick === l)); tip(); build();
+}
+$$('.pick button').forEach(b => b.onclick = () => setLook(b.dataset.pick));
+
+const wantLook = params.get('look') || store.get('look'), wantLang = params.get('lang') || store.get('lang') || (navigator.language || 'es').slice(0, 2);
+setLook(scenes[wantLook] ? wantLook : 'fusion');
+setLang(wantLang === 'es' ? 'es' : 'en');
+requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>
