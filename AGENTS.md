@@ -20,7 +20,10 @@ Personal portfolio site by Germán J.E. Dieser. Static HTML/CSS + vanilla JS, no
 - **Bilingual on `index.html`, `gamedev.html` and demos**: write each text twice with `class="es"` and `class="en"` (`two(es, en)` in JS); `data-lang` on `<html>` picks one and the choice is saved.
 - **Bilingual on the old pages**: duplicate each block with `class="lang es active"` and `class="lang en"`. `switchLang()` in each page toggles `.active`; `.lang { display: none }` lives in `estilos.css`. If you add text, add both languages, or the other language keeps stale/empty content.
 - Old pages: Bootstrap 5.3 comes from CDN and is the base for navbar/carousel/buttons. Custom styles go in `estilos.css`; avoid new inline `style=""` (there is legacy inline styling in `games.html`).
-- Visual language: `index.html` background `#101114`, accent `#00AFDB`; `gamedev.html` background `#130d0e`, accent `#ff4d4d`; both use `Familjen Grotesk` titles, `Instrument Sans` body, `Press Start 2P` for the brand only.
+- Visual language: `index.html` background `#101114`, accent `#00AFDB`; `gamedev.html` background `#130d0e`, accent `#ff4d4d`; both use `Familjen Grotesk` titles, `Instrument Sans` body, `--nav` (`Chakra Petch`) for the whole navbar and brand. `propuesta/tipografias.html` compares navbar fonts.
+- `DEV / G-DEV` switch (`.modo`) links both pages; the transition is CSS cross-document view transitions (section 8 of `sitio.css`), with plain navigation as fallback.
+- Text over the canvas goes inside `.txt`: `js/sitio.js` dims the cubes behind it so it stays readable.
+- Never name a function like a window method (`open`, `close`…) in page scripts: it broke the demos in Chrome with extensions.
 - Visual language (old pages): dark animated gradient body, `Press Start 2P` for headings/brand, `Gowun Dodum` for body copy, accent `#00AFDB`, translucent black cards with blur/glow.
 - Anchor navigation (`#inicio`, `#proyectos`, …) and `id` targets are shared with the CSS selectors — renaming an `id` breaks styling.
 

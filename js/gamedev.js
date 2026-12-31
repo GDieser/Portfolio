@@ -31,15 +31,16 @@ const frame = $('#demo-frame'), list = $('#demo-list');
 list.innerHTML = demos.map((d, i) => `<button type="button" data-i="${i}"><strong>${two(d.es[0], d.en[0])}</strong><small>${two(d.es[1], d.en[1])}</small></button>`).join('');
 let now = 0;
 const url = () => `demos/${demos[now].file}.html?lang=${root.dataset.lang}`;
-function open(i) {
+/* No llamarla "open": pisa window.open y con algunas extensiones de Chrome corta el script */
+function verDemo(i) {
   now = i; frame.style.height = ''; frame.src = url(); frame.title = 'Demo: ' + demos[i].es[0];
   $('#demo-tech').textContent = demos[i].tech; $('#demo-link').href = url();
   $$('button', list).forEach((b, n) => b.setAttribute('aria-pressed', n === i));
 }
-list.onclick = e => { const b = e.target.closest('button'); if (b && +b.dataset.i !== now) open(+b.dataset.i); };
+list.onclick = e => { const b = e.target.closest('button'); if (b && +b.dataset.i !== now) verDemo(+b.dataset.i); };
 /* La demo avisa su alto y acá se ajusta el visor */
 addEventListener('message', e => { if (e.source === frame.contentWindow && e.data?.alto > 0) frame.style.height = Math.min(1400, Math.ceil(e.data.alto)) + 'px'; });
 /* Cambiar el idioma no corta la partida */
 addEventListener('idioma', e => { frame.contentWindow?.postMessage({ idioma: e.detail }, '*'); $('#demo-link').href = url(); });
-open(0);
+verDemo(0);
 }

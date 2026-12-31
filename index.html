@@ -7,8 +7,9 @@
 <meta name="description" content="Portafolio de Germán J.E. Dieser, desarrollador Back-End y creador de videojuegos en Buenos Aires.">
 <link rel="icon" href="favicon.ico">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@600;700&family=Instrument+Sans:wght@400;500;600&family=Press+Start+2P&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@600;700&family=Instrument+Sans:wght@400;500;600&family=Chakra+Petch:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/sitio.css">
+<link rel="expect" href="#listo" blocking="render">
 </head>
 <body>
 <canvas id="scene" aria-hidden="true"></canvas>
@@ -16,11 +17,13 @@
 <header>
   <div class="wrap bar">
     <a class="brand" href="#inicio">GDieser</a>
+    <div class="modo" role="group" aria-label="DEV / G-DEV">
+      <a href="index.html" aria-current="page">DEV</a><a href="gamedev.html">G-DEV</a>
+    </div>
     <nav id="menu" aria-label="Principal">
       <a href="#proyectos"><span class="es">Proyectos</span><span class="en">Projects</span></a>
       <a href="#sobre-mi"><span class="es">Sobre mí</span><span class="en">About</span></a>
       <a href="#cursos"><span class="es">Cursos</span><span class="en">Courses</span></a>
-      <a href="#gamedev">Game dev</a>
       <a href="#contacto"><span class="es">Contacto</span><span class="en">Contact</span></a>
     </nav>
     <div class="langs" role="group" aria-label="Idioma / Language">
@@ -35,8 +38,8 @@
   <section id="inicio" class="hero">
     <div class="wrap"><div class="txt">
       <div class="who">
-        <img src="https://avatars.githubusercontent.com/u/108766666?s=160&v=4" alt="Germán Dieser" width="64" height="64">
-        <span>Back-End Developer<br><span style="color:var(--soft);font-weight:400">Buenos Aires, Argentina</span></span>
+        <img src="https://avatars.githubusercontent.com/u/108766666?s=240&v=4" alt="Germán Dieser" width="112" height="112">
+        <div><p class="rol">Back-End Developer</p><p>Buenos Aires, Argentina</p></div>
       </div>
       <h1>Germán J.E. Dieser</h1>
       <p class="es">Desarrollo aplicaciones con C#, Java y SQL Server. También hago videojuegos con Unity y modelos 3D en Blender.</p>
@@ -92,33 +95,32 @@
     <div class="strip" id="tuts" tabindex="0"></div>
   </div></section>
 
-  <section id="gamedev" class="sec alt"><div class="wrap">
+  <section id="gamedev" class="sec alt portal" data-page="gamedev"><div class="wrap">
     <div class="head">
-      <h2>Game dev & 3D</h2>
-      <p class="es">Modelos hechos en Blender. Mollitiam, mi shooter en Unity, se puede jugar en el navegador.</p>
-      <p class="en">Models made in Blender. Mollitiam, my Unity shooter, is playable in the browser.</p>
+      <h2><span class="es">Mi otro lado: G-DEV</span><span class="en">My other side: G-DEV</span></h2>
+      <p class="es">Juegos en Unity, demos para jugar en el navegador y modelos 3D hechos en Blender.</p>
+      <p class="en">Unity games, demos to play in the browser and 3D models made in Blender.</p>
       <div class="acts" style="margin-top:6px">
-        <a class="btn main" href="https://mollitiam-topdown.netlify.app/" target="_blank" rel="noopener"><span class="es">Jugar Mollitiam</span><span class="en">Play Mollitiam</span></a>
-        <a class="btn" href="gamedev.html"><span class="es">Juegos, demos y 3D</span><span class="en">Games, demos and 3D</span></a>
+        <a class="btn main big" href="gamedev.html"><span class="es">Entrar a G-DEV</span><span class="en">Enter G-DEV</span></a>
       </div>
     </div>
-    <div class="three">
+    <a class="three" href="gamedev.html" aria-label="G-DEV">
       <img loading="lazy" src="images/3D/web/Img5.jpg" alt="Radio retro 3D">
       <img loading="lazy" src="images/3D/web/Img3.jpg" alt="Oso de peluche 3D">
       <img loading="lazy" src="images/3D/web/Img4.jpg" alt="Tripulante 3D">
       <img loading="lazy" src="images/3D/web/Img2.jpg" alt="Papá Noel y reno 3D">
       <img loading="lazy" src="images/3D/web/Img1.jpg" alt="Personaje flor 3D" style="grid-column:span 2;object-position:50% 80%">
-    </div>
+    </a>
   </div></section>
 
-  <section id="contacto" class="contact"><div class="wrap">
+  <section id="contacto" class="contact"><div class="wrap"><div class="txt">
     <h2><span class="es">¿Trabajamos juntos?</span><span class="en">Shall we work together?</span></h2>
     <p>germandieser@gmail.com</p>
     <div class="acts">
       <a class="btn main" href="mailto:germandieser@gmail.com"><span class="es">Escribirme</span><span class="en">Email me</span></a>
       <button class="btn" type="button" id="copy"><span class="es">Copiar mail</span><span class="en">Copy email</span></button>
     </div>
-  </div></section>
+  </div></div></section>
 </main>
 
 <footer><div class="wrap">
@@ -142,5 +144,6 @@
 
 <script src="js/sitio.js"></script>
 <script src="js/principal.js"></script>
+<i id="listo" hidden></i>
 </body>
 </html>

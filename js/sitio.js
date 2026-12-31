@@ -45,7 +45,7 @@ function toggle(open) {
 burger.onclick = () => toggle(!menu.classList.contains('open'));
 menu.onclick = e => { if (e.target.closest('a')) toggle(false); };
 addEventListener('keydown', e => { if (e.key === 'Escape' && menu.classList.contains('open')) { toggle(false); burger.focus(); } });
-matchMedia('(min-width:901px)').addEventListener('change', () => toggle(false));
+matchMedia('(min-width:1001px)').addEventListener('change', () => toggle(false));
 const spy = new IntersectionObserver(es => es.forEach(e => {
   const a = $(`nav a[href="#${e.target.id}"]`); if (!a) return;
   e.isIntersecting ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current');
@@ -64,22 +64,27 @@ const idle = t => t - P.t > 3500;
 const [pal, gap] = root.dataset.page === 'gamedev'
   ? [[[34, 21, 23], [168, 24, 38], [255, 77, 77], [255, 212, 194]], '#3d2427']
   : [[[24, 26, 31], [0, 175, 219], [150, 232, 250], [255, 77, 77]], '#2a2d34'];
+/* Zonas con texto: ahí los cubos se mueven igual, pero apagados, para que se lea bien */
+const texts = $$('.txt'), CALM = .8;
 function bloques() {
     const w = W < 760 ? 44 : 60, h = w / 2, cells = [], waves = [];
     for (let r = -1; r * h / 2 < H + 90; r++) for (let c = -1; c * w < W + w; c++) cells.push({ x: c * w + (r & 1 ? w / 2 : 0), y: r * h / 2, z: 0, v: 0 });
-    const mix = (z, m) => { const n = pal.length - 1, i = Math.min(n - 1, Math.floor(z * n)), a = pal[i], b = pal[i + 1], u = z * n - i; return `rgb(${a.map((v, j) => Math.round((v + (b[j] - v) * u) * m))})`; };
+    const mix = (z, m, q) => { const n = pal.length - 1, i = Math.min(n - 1, Math.floor(z * n)), a = pal[i], b = pal[i + 1], u = z * n - i; return `rgb(${a.map((v, j) => Math.round((v + (b[j] - v) * u + (pal[0][j] - v - (b[j] - v) * u) * q) * m))})`; };
     return {
       click(x, y, t) { waves.push({ x, y, t }); if (waves.length > 5) waves.shift(); },
       draw(t, dt) {
         const auto = idle(t), px = auto ? W * (.74 + .16 * Math.cos(t / 2300)) : P.x, py = auto ? H * (W < 760 ? .8 + .06 * Math.sin(t / 1700) : .55 + .25 * Math.sin(t / 1700)) : P.y, R = W < 760 ? 130 : 230;
         g.fillStyle = gap; g.fillRect(0, 0, W, H); const step = Math.min(dt, .033);
+        const FADE = W < 760 ? 36 : 110, zones = texts.map(e => e.getBoundingClientRect()).filter(r => r.bottom > -FADE && r.top < H + FADE);
         for (const c of cells) {
           const d = Math.hypot(c.x - px, (c.y - py) * 1.7); let goal = d < R ? (Math.cos(d / R * Math.PI) + 1) / 2 : 0;
           for (const q of waves) { const f = Math.hypot(c.x - q.x, (c.y - q.y) * 1.7) - (t - q.t) * .55; if (Math.abs(f) < 80) goal = Math.max(goal, (1 - Math.abs(f) / 80) * clamp(1 - (t - q.t) / 2600, 0, 1)); }
           c.v += ((goal - c.z) * 90 - c.v * 11) * step; c.z += c.v * step;
           const z = clamp(c.z, 0, 1), u = z * w * 1.15, x = c.x, y = c.y - u, a = w / 2 - 1, b = h / 2 - .5;
-          if (u > .6) { poly(mix(z, .82), x - a, y, x, y + b, x, y + b + u, x - a, y + u); poly(mix(z, .66), x + a, y, x, y + b, x, y + b + u, x + a, y + u); }
-          poly(mix(z, 1), x - a, y, x, y - b, x + a, y, x, y + b);
+          let q = 0;
+          for (const r of zones) { const s = 1 - Math.hypot(Math.max(r.left - x - a, x - a - r.right, 0), Math.max(r.top - c.y - b, y - b - r.bottom, 0)) / FADE; if (s > 0) q = Math.max(q, CALM * Math.min(1, s * 1.4)); }
+          if (u > .6) { poly(mix(z, .82, q), x - a, y, x, y + b, x, y + b + u, x - a, y + u); poly(mix(z, .66, q), x + a, y, x, y + b, x, y + b + u, x + a, y + u); }
+          poly(mix(z, 1, q), x - a, y, x, y - b, x + a, y, x, y + b);
         }
       }
     };
@@ -95,6 +100,7 @@ addEventListener('pointermove', point, { passive: true });
 addEventListener('pointerdown', e => {
   point(e); if (e.target.closest('main, footer') && !e.target.closest('a,button')) { scene.click(e.clientX, e.clientY, performance.now()); if (still.matches) freeze(); }
 }, { passive: true });
+addEventListener('scroll', () => { if (still.matches) scene.draw(performance.now(), 0); }, { passive: true });
 let wait, oldW = innerWidth, oldH = innerHeight;
 addEventListener('resize', () => { /* ignora la barra del navegador móvil al hacer scroll */
   if (innerWidth === oldW && Math.abs(innerHeight - oldH) < 130) return; oldW = innerWidth; oldH = innerHeight; clearTimeout(wait); wait = setTimeout(build, 120);

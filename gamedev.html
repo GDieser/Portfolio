@@ -7,21 +7,24 @@
 <meta name="description" content="Videojuegos en Unity, demos para jugar en el navegador y modelos 3D de Germán J.E. Dieser.">
 <link rel="icon" href="favicon.ico">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@600;700&family=Instrument+Sans:wght@400;500;600&family=Press+Start+2P&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@600;700&family=Instrument+Sans:wght@400;500;600&family=Chakra+Petch:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/sitio.css">
+<link rel="expect" href="#listo" blocking="render">
 </head>
 <body>
 <canvas id="scene" aria-hidden="true"></canvas>
 
 <header>
   <div class="wrap bar">
-    <a class="brand" href="index.html">GDieser</a>
+    <a class="brand" href="#inicio">GDieser</a>
+    <div class="modo" role="group" aria-label="DEV / G-DEV">
+      <a href="index.html">DEV</a><a href="gamedev.html" aria-current="page">G-DEV</a>
+    </div>
     <nav id="menu" aria-label="Principal">
       <a href="#juegos"><span class="es">Juegos</span><span class="en">Games</span></a>
       <a href="#demos">Demos</a>
       <a href="#modelos"><span class="es">Modelos 3D</span><span class="en">3D models</span></a>
       <a href="#contacto"><span class="es">Contacto</span><span class="en">Contact</span></a>
-      <a href="index.html"><span class="es">Portafolio</span><span class="en">Portfolio</span></a>
     </nav>
     <div class="langs" role="group" aria-label="Idioma / Language">
       <button type="button" data-set="es" aria-label="Español">ES</button>
@@ -35,8 +38,8 @@
   <section id="inicio" class="hero">
     <div class="wrap"><div class="txt">
       <div class="who">
-        <img src="https://avatars.githubusercontent.com/u/108766666?s=160&v=4" alt="Germán Dieser" width="64" height="64">
-        <span>Germán J.E. Dieser<br><span style="color:var(--soft);font-weight:400">Game Developer</span></span>
+        <img src="https://avatars.githubusercontent.com/u/108766666?s=240&v=4" alt="Germán Dieser" width="112" height="112">
+        <div><p class="rol">Germán J.E. Dieser</p><p>Game Developer</p></div>
       </div>
       <h1><span class="es">Videojuegos y modelos 3D</span><span class="en">Video games and 3D models</span></h1>
       <p class="es">Desarrollo juegos con Unity, modelo en Blender y pruebo ideas cortas que se juegan acá mismo.</p>
@@ -65,7 +68,7 @@
     <div class="demos">
       <div class="list" id="demo-list" role="group" aria-label="Demos"></div>
       <div class="stage">
-        <iframe id="demo-frame" title="Demo"></iframe>
+        <iframe id="demo-frame" title="Demo: Snake" src="demos/snake.html"></iframe>
         <p><span id="demo-tech"></span><a id="demo-link" target="_blank" rel="noopener"><span class="es">Abrir en otra pestaña</span><span class="en">Open in a new tab</span></a></p>
       </div>
     </div>
@@ -82,14 +85,14 @@
     <div class="clips" id="clips"></div>
   </div></section>
 
-  <section id="contacto" class="contact"><div class="wrap">
+  <section id="contacto" class="contact"><div class="wrap"><div class="txt">
     <h2><span class="es">¿Trabajamos juntos?</span><span class="en">Shall we work together?</span></h2>
     <p>germandieser@gmail.com</p>
     <div class="acts">
       <a class="btn main" href="mailto:germandieser@gmail.com"><span class="es">Escribirme</span><span class="en">Email me</span></a>
       <button class="btn" type="button" id="copy"><span class="es">Copiar mail</span><span class="en">Copy email</span></button>
     </div>
-  </div></section>
+  </div></div></section>
 </main>
 
 <footer><div class="wrap">
@@ -114,5 +117,6 @@
 <dialog id="zoom"><img alt=""></dialog>
 <script src="js/sitio.js"></script>
 <script src="js/gamedev.js"></script>
+<i id="listo" hidden></i>
 </body>
 </html>
